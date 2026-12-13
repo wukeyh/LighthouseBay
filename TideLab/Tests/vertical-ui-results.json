@@ -5,7 +5,7 @@
     "Legacy bay height, a fresh one-floor house, explicit tools and raised stairs",
     "Link and unlink real second floors, restore connections on undo",
     "Invalid saves leave the scene intact, replay and JSON/GLB retain all stacked parts",
-    "The offline example opens in playable mode and a click changes the exported plan",
+    "A detached and renamed offline example opens without redirection and exports edits",
     "Touchscreen add/remove and visible controls in six portrait and landscape sizes"
   ],
   "errors": []

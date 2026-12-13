@@ -1,5 +1,5 @@
 import {launch} from './capture.mjs'
-import {readFileSync,writeFileSync} from 'node:fs'
+import {copyFileSync,mkdirSync,readFileSync,writeFileSync} from 'node:fs'
 import {resolve} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import assert from 'node:assert/strict'
@@ -106,8 +106,14 @@ try{
  assert(exported.some(n=>n.part==='garden'))
  assert(exported.some(n=>n.part==='foundation'))
  pass('Invalid saves leave the scene intact, replay and JSON/GLB retain all stacked parts')
- await page.goto(pathToFileURL(resolve('Examples/CliffWalk.html')).href)
- await page.waitForFunction(()=>window.ready&&window.location.search.includes('demo=cliffwalk'))
+ // A detached and renamed entry cannot depend on the original directory.
+ const detached=resolve('Tests/work/standalone/单独打开 立体街区.html')
+ mkdirSync(resolve('Tests/work/standalone'),{recursive:true})
+ copyFileSync('Examples/CliffWalk.html',detached)
+ const direct=pathToFileURL(detached).href
+ await page.goto(direct)
+ await page.waitForFunction(()=>window.ready)
+ assert.equal(page.url(),direct,'Standalone HTML must not redirect')
  assert(await page.locator('#stackBar').isVisible())
  await page.screenshot({path:'Tests/work/vert-direct.png'})
  // Normal play hides the test hooks, so verify by saving the edited preset.
@@ -117,7 +123,7 @@ try{
  const restored=JSON.parse(readFileSync(await download.path(),'utf8'))
  assert.equal(restored.vertical.links.length,1)
  assert(Object.entries(restored.vertical.lots).some(([key,b])=>b.floors!==original.vertical.lots[key].floors))
- pass('The offline example opens in playable mode and a click changes the exported plan')
+ pass('A detached and renamed offline example opens without redirection and exports edits')
  const context=await browser.newContext({viewport:{width:390,height:812},isMobile:true,hasTouch:true,offline:true})
  const mobile=await context.newPage()
  mobile.on('pageerror',e=>errors.push(e.message))

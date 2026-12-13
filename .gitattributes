@@ -12,5 +12,6 @@
 # Standalone builds include the bundled renderer, shaders and model data.
 /LighthouseBay.html -diff linguist-generated=true
 /TideLab/TideLab.html -diff linguist-generated=true
+/TideLab/Examples/CliffWalk.html -diff linguist-generated=true
 /References.html -diff linguist-generated=true
 /Artbook.html linguist-generated=true

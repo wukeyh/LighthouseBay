@@ -268,7 +268,7 @@ async function run(){
  })
  const filename=()=> 'TideLab-'+(options.small?'Hill-':'')+options.seed
  on('skyline',()=>{
-    const url=new URL(location.href);url.search='?demo=cliffwalk'
+    const url=new URL(location.href);url.searchParams.set('demo','cliffwalk')
     window.open(url.href,'_blank','noopener')
  })
  on('json',()=>save(JSON.stringify(saveData(),null,2),filename()+'.json','application/json'))
@@ -323,7 +323,7 @@ async function run(){
  const seed=preview.get('seed')
  if(seed&&/^\d{1,9}$/.test(seed))options.seed=Number(seed)
  if(preview.get('hill')==='1')options.small=true
- if(preview.get('demo')==='cliffwalk'){
+ if((preview.get('demo')??document.body.dataset.demo)==='cliffwalk'){
     loadData(__CLIFF_WALK__)
     v.orbit(.48,.397,v.w<650?2.08:1.97,[-22.5,4.5,24.6])
     play.select('up')
