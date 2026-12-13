@@ -1,0 +1,23 @@
+{
+  "BayKit": {
+    "blender_mesh_objects": 59,
+    "glb_imported_mesh_objects": 59,
+    "glb_vertex_colored": 59,
+    "terrain_cells": 0,
+    "triangles_each": 148255
+  },
+  "Hillside": {
+    "blender_mesh_objects": 173,
+    "glb_imported_mesh_objects": 145,
+    "glb_vertex_colored": 144,
+    "terrain_cells": 29,
+    "triangles_each": 62924
+  },
+  "Harbour": {
+    "blender_mesh_objects": 711,
+    "glb_imported_mesh_objects": 582,
+    "glb_vertex_colored": 581,
+    "terrain_cells": 130,
+    "triangles_each": 280980
+  }
+}

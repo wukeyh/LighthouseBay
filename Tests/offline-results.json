@@ -1,0 +1,27 @@
+{
+  "browser": "158.0.8127.108",
+  "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002520) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "viewport": [
+    1600,
+    1000
+  ],
+  "pixelRatio": 1,
+  "offlineReadyObservedMs": 2240,
+  "sampledFrames": 120,
+  "medianMs": 7,
+  "p95Ms": 7.1,
+  "usedJSHeapMiB": 34.3,
+  "scene": "海岛小镇   ·   7 座建筑   ·   4 段石阶",
+  "gallery": {
+    "pictures": 6,
+    "shots": 14,
+    "unique": 20,
+    "video": [
+      1600,
+      960,
+      25
+    ]
+  },
+  "network": [],
+  "errors": []
+}

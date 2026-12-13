@@ -1,0 +1,24 @@
+{
+  "tests": [
+    "offline first paint and 59 Blender meshes",
+    "orbit and zoom",
+    "route, real solver event scrub and replay",
+    "assembly timeline, pause, resume to finished scene",
+    "place, remodel and undo a 2×2 building",
+    "ray selection, paint, pin and local recollapse",
+    "saved JSON round-trip after changing seed",
+    "Harbour GLB valid (583 nodes)",
+    "Hillside GLB valid (146 nodes)",
+    "size, density, vegetation, three lighting conditions, greybox",
+    "five packaged example saves",
+    "mobile layout fits 390px"
+  ],
+  "performance": {
+    "width": 390,
+    "height": 812,
+    "medianMS": 6.900000000001455,
+    "p95MS": 7.100000000000364,
+    "calls": 66
+  },
+  "errors": []
+}

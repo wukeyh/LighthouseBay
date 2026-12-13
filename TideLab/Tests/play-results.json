@@ -1,0 +1,14 @@
+{
+  "tests": [
+    "Offline first placement and automatic connection to the starting island",
+    "Repeated house taps, conversion to a garden, undo, redo and keyboard shortcuts",
+    "Free water hit, garden, market and connected pier",
+    "Orbit without building, same-camera water toggle, daylight cycle",
+    "Main island house and sea extension use a shared undo history",
+    "JSON round-trip and GLB containing original plus added buildings",
+    "Original replay, solver, editing and route remain available",
+    "Four-step sample on the small starter",
+    "Mobile touch placement and undo at 390px"
+  ],
+  "errors": []
+}

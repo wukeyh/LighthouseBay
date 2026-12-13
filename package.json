@@ -1,0 +1,16 @@
+{
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs && node Src/bake.mjs && node Src/guide.mjs",
+    "test": "node Tests/verify.mjs 512",
+    "check:ui": "node Tests/browser.mjs",
+    "gallery": "node Tests/gallery.mjs",
+    "film": "node Tests/film.mjs"
+  },
+  "dependencies": {
+    "@ffmpeg-installer/ffmpeg": "1.1.0",
+    "esbuild": "0.28.2",
+    "playwright-core": "1.66.0",
+    "three": "0.180.0"
+  }
+}

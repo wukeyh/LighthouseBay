@@ -1,0 +1,53 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>灯塔湾 · 水面与搭建实机对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ed;color:#103f4d;font:15px/1.65 "Microsoft YaHei UI",system-ui,sans-serif}
+main{max-width:1220px;margin:auto;padding:26px 28px 42px}header,.actions,footer,nav{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header,footer{justify-content:space-between}header{margin-bottom:18px}
+h1{margin:0;letter-spacing:.06em;font:700 28px SimSun,serif}em{display:block;font:12px/1.5 Georgia,serif;letter-spacing:.22em;color:#38847b;margin-bottom:5px}
+button,a{color:inherit;font:600 14px "Microsoft YaHei UI",sans-serif;text-decoration:none;padding:10px 15px;border:0;background:transparent;cursor:pointer;border-radius:12px}
+a{text-decoration:underline;text-underline-offset:4px}.main,button.on{background:#0c7974;color:white;text-decoration:none}button:hover:not(.on){background:#d9e8e2}
+nav{padding:9px 0;border-block:1px solid #c6d4d0;margin-bottom:14px}nav button{font-size:13px;padding:9px 13px}
+#frame{width:100%;aspect-ratio:1.6;position:relative;isolation:isolate;overflow:hidden;background:#1c5871;border-radius:18px}
+#frame>img,video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#new{clip-path:inset(0 0 0 var(--split))}#bar{position:absolute;left:var(--split);top:0;bottom:0;width:2px;background:white;box-shadow:0 0 7px #103f4d7c;pointer-events:none}
+#bar:after{content:'‹　›';display:grid;place-items:center;white-space:nowrap;background:white;color:#156767;width:44px;height:44px;border-radius:50%;font-weight:800;position:absolute;top:50%;transform:translate(-50%,-50%);box-shadow:0 2px 11px #103f4d4d}
+#slider{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:ew-resize}
+#split:focus-within #bar{background:#ffe595}#split span{position:absolute;background:#113c4cda;color:#fffdf4;top:14px;padding:5px 12px;border-radius:18px;font-size:13px;pointer-events:none}.before{left:14px}.after{right:14px}
+[hidden]{display:none!important}footer{margin-top:11px;font-size:14px}footer p{margin:0;max-width:760px}footer a{color:#216c6c;padding-right:0}
+@media(max-width:710px){main{padding:15px 11px}h1{font-size:22px}em{font-size:10px}button,a,nav button{font-size:12px;padding:8px 9px}nav{gap:3px}#frame{border-radius:12px}#split span{top:7px;font-size:11px}.before{left:7px}.after{right:7px}#bar:after{width:30px;height:30px;font-size:11px}footer p{font-size:13px}}
+</style></head>
+<body><main><header><div><em>LIGHTHOUSE BAY　/　TIDELAB</em><h1>灯塔湾 · 实机对照</h1></div><div class="actions"><a href="TideLab.html" class="main">进入自由搭建 ↗</a></div></header>
+<nav id="tabs"></nav>
+<div id="frame" style="--split:45%"><img id="old" alt="原版海面" src="Gallery/01-Original.png"><img id="new" alt="新版海面" src="Gallery/02-Reflections.png">
+<div id="split"><div id="bar"></div><span class="before">原海水</span><span class="after">新海水</span><input id="slider" aria-label="移动新旧海水对照线" min="0" max="100" value="45" type="range"></div>
+<img alt="扩建实机截图" hidden id="still"><video hidden controls id="movie" playsinline preload="metadata" poster="Gallery/07-Pier.png" src="Gallery/TideLab.mp4"></video>
+</div>
+<footer><p id="caption"></p><a id="source" target="_blank" rel="noopener" href="Gallery/02-Reflections.png">打开原图 ↗</a></footer></main>
+<script>
+const $=x=>document.getElementById(x)
+const data=[
+['海水对照','02-Reflections','拖动白线。两侧使用同一座岛、机位和时间点。看船壳下的倒影、礁石边缘的浪线和浅水中的光纹。'],
+['16 秒实录','','前半段比较海水，之后用四次落点从码头向两侧扩建。'],
+['起点','03-Island','从种子 1864 的原始港湾开始。主岛地形与住宅由原版生成器提供。'],
+['① 街屋','04-House','点左侧水面，自动铺出一段转弯的栈桥，接通新街屋和主岛。'],
+['② 花园','05-Garden','在新街屋旁追加花园。两块相邻的地基连通，中间的岸墙和围栏随之让开。'],
+['③ 集市','06-Market','在渔船右侧添一座临海集市，保留两艘渔船的泊位。'],
+['④ 栈桥','07-Pier','点更远的水面，自动寻找近处的连接点。新落点在水中激起涟漪。'],
+['黄昏','08-Evening','暖色反光集中在水面一侧，岸边倒影随波纹晃动。'],
+['夜航','09-Night','夜晚降低海面亮度，保留岸线与窗灯。'],
+['小岛开局','10-Cove','从灯塔山坡起步也能向外搭建。可在试玩中载入 Examples 目录下的 LittlePort.json。']]
+function show(i){
+ if(i!==1)$('movie').pause()
+ for(let x of ['old','new','split'])$(x).hidden=i!==0
+ $('still').hidden=i<=1;$('movie').hidden=i!==1
+ let [title,file,caption]=data[i]
+ const src=file?'Gallery/'+file+'.png':'Gallery/TideLab.mp4'
+ if(i>1)$('still').src=src
+ if(i===1)$('movie').play().catch(()=>{})
+ $('caption').textContent=caption;$('source').textContent=i===1?'单独打开视频 ↗':'打开原图 ↗';$('source').href=src
+ Array.from($('tabs').children).forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-pressed',k===i)})
+}
+data.forEach(([name],i)=>{const b=document.createElement('button');b.textContent=name;b.onclick=()=>show(i);$('tabs').append(b)})
+$('slider').oninput=e=>$('frame').style.setProperty('--split',e.target.value+'%')
+show(0)
+</script></body></html>

@@ -1,0 +1,1241 @@
+[
+  {
+    "name": "Urn",
+    "group": "Prop",
+    "footprint": "",
+    "connections": "",
+    "triangles": 420,
+    "bounds": [
+      [
+        -0.36,
+        0.36
+      ],
+      [
+        0.0,
+        0.834
+      ],
+      [
+        -0.366,
+        0.342
+      ]
+    ]
+  },
+  {
+    "name": "Window",
+    "group": "Architecture",
+    "footprint": "",
+    "connections": "",
+    "triangles": 264,
+    "bounds": [
+      [
+        -0.935,
+        0.935
+      ],
+      [
+        -0.735,
+        0.735
+      ],
+      [
+        -0.03,
+        0.29
+      ]
+    ]
+  },
+  {
+    "name": "Portal",
+    "group": "Architecture",
+    "footprint": "",
+    "connections": "",
+    "triangles": 400,
+    "bounds": [
+      [
+        -0.915,
+        0.915
+      ],
+      [
+        0.0,
+        2.476
+      ],
+      [
+        -0.07,
+        0.575
+      ]
+    ]
+  },
+  {
+    "name": "Shades",
+    "group": "Architecture",
+    "footprint": "",
+    "connections": "",
+    "triangles": 700,
+    "bounds": [
+      [
+        -1.48,
+        1.48
+      ],
+      [
+        -1.116,
+        0.07
+      ],
+      [
+        -0.013,
+        1.391
+      ]
+    ]
+  },
+  {
+    "name": "Barrel",
+    "group": "Prop",
+    "footprint": "",
+    "connections": "",
+    "triangles": 264,
+    "bounds": [
+      [
+        -0.482,
+        0.482
+      ],
+      [
+        0.0,
+        1.105
+      ],
+      [
+        -0.482,
+        0.482
+      ]
+    ]
+  },
+  {
+    "name": "Crate",
+    "group": "Prop",
+    "footprint": "",
+    "connections": "",
+    "triangles": 328,
+    "bounds": [
+      [
+        -0.48,
+        0.48
+      ],
+      [
+        0.0,
+        0.873
+      ],
+      [
+        -0.48,
+        0.48
+      ]
+    ]
+  },
+  {
+    "name": "Bench",
+    "group": "Prop",
+    "footprint": "",
+    "connections": "",
+    "triangles": 108,
+    "bounds": [
+      [
+        -1.02,
+        1.02
+      ],
+      [
+        0.0,
+        1.077
+      ],
+      [
+        -0.235,
+        0.235
+      ]
+    ]
+  },
+  {
+    "name": "Fence",
+    "group": "Prop",
+    "footprint": "",
+    "connections": "",
+    "triangles": 144,
+    "bounds": [
+      [
+        -1.558,
+        1.558
+      ],
+      [
+        0.0,
+        0.97
+      ],
+      [
+        -0.087,
+        0.087
+      ]
+    ]
+  },
+  {
+    "name": "Lantern",
+    "group": "Prop",
+    "footprint": "",
+    "connections": "",
+    "triangles": 164,
+    "bounds": [
+      [
+        -0.35,
+        0.35
+      ],
+      [
+        0.0,
+        3.08
+      ],
+      [
+        -0.303,
+        0.303
+      ]
+    ]
+  },
+  {
+    "name": "BasketStand",
+    "group": "Prop",
+    "footprint": "",
+    "connections": "",
+    "triangles": 852,
+    "bounds": [
+      [
+        -1.35,
+        1.35
+      ],
+      [
+        0.0,
+        1.377
+      ],
+      [
+        -0.51,
+        0.51
+      ]
+    ]
+  },
+  {
+    "name": "Villa_roof",
+    "group": "Architecture",
+    "footprint": "",
+    "connections": "",
+    "triangles": 1324,
+    "bounds": [
+      [
+        -3.217,
+        3.217
+      ],
+      [
+        -0.11,
+        2.722
+      ],
+      [
+        -2.97,
+        2.97
+      ]
+    ]
+  },
+  {
+    "name": "Villa_walls",
+    "group": "Architecture",
+    "footprint": "",
+    "connections": "",
+    "triangles": 6588,
+    "bounds": [
+      [
+        -3.099,
+        3.099
+      ],
+      [
+        0.0,
+        7.333
+      ],
+      [
+        -2.743,
+        3.069
+      ]
+    ]
+  },
+  {
+    "name": "Villa_blooms",
+    "group": "Architecture",
+    "footprint": "",
+    "connections": "",
+    "triangles": 6120,
+    "bounds": [
+      [
+        -3.12,
+        3.16
+      ],
+      [
+        0.0,
+        3.354
+      ],
+      [
+        2.226,
+        3.278
+      ]
+    ]
+  },
+  {
+    "name": "Villa",
+    "group": "Village",
+    "footprint": "2x2",
+    "connections": "South entry",
+    "triangles": 14032,
+    "bounds": [
+      [
+        -3.217,
+        3.217
+      ],
+      [
+        0.0,
+        8.442
+      ],
+      [
+        -2.97,
+        3.278
+      ]
+    ]
+  },
+  {
+    "name": "Casa_roof",
+    "group": "Architecture",
+    "footprint": "",
+    "connections": "",
+    "triangles": 1444,
+    "bounds": [
+      [
+        -3.54,
+        3.54
+      ],
+      [
+        -0.104,
+        2.96
+      ],
+      [
+        -2.802,
+        2.802
+      ]
+    ]
+  },
+  {
+    "name": "Casa_walls",
+    "group": "Architecture",
+    "footprint": "",
+    "connections": "",
+    "triangles": 6796,
+    "bounds": [
+      [
+        -3.289,
+        3.289
+      ],
+      [
+        0.0,
+        7.571
+      ],
+      [
+        -2.708,
+        3.49
+      ]
+    ]
+  },
+  {
+    "name": "Casa_blooms",
+    "group": "Architecture",
+    "footprint": "",
+    "connections": "",
+    "triangles": 4632,
+    "bounds": [
+      [
+        -1.467,
+        3.33
+      ],
+      [
+        0.0,
+        3.36
+      ],
+      [
+        2.237,
+        3.243
+      ]
+    ]
+  },
+  {
+    "name": "Casa",
+    "group": "Village",
+    "footprint": "2x2",
+    "connections": "South entry",
+    "triangles": 12872,
+    "bounds": [
+      [
+        -3.54,
+        3.54
+      ],
+      [
+        0.0,
+        8.68
+      ],
+      [
+        -2.802,
+        3.49
+      ]
+    ]
+  },
+  {
+    "name": "Market_roof",
+    "group": "Architecture",
+    "footprint": "",
+    "connections": "",
+    "triangles": 1284,
+    "bounds": [
+      [
+        -3.572,
+        3.572
+      ],
+      [
+        -0.11,
+        2.923
+      ],
+      [
+        -2.85,
+        2.85
+      ]
+    ]
+  },
+  {
+    "name": "Market_walls",
+    "group": "Architecture",
+    "footprint": "",
+    "connections": "",
+    "triangles": 7876,
+    "bounds": [
+      [
+        -3.454,
+        3.454
+      ],
+      [
+        0.0,
+        7.534
+      ],
+      [
+        -2.623,
+        3.861
+      ]
+    ]
+  },
+  {
+    "name": "Market_blooms",
+    "group": "Architecture",
+    "footprint": "",
+    "connections": "",
+    "triangles": 5700,
+    "bounds": [
+      [
+        -3.466,
+        3.219
+      ],
+      [
+        0.0,
+        3.333
+      ],
+      [
+        2.006,
+        3.158
+      ]
+    ]
+  },
+  {
+    "name": "Market",
+    "group": "Village",
+    "footprint": "2x2",
+    "connections": "South entry",
+    "triangles": 14860,
+    "bounds": [
+      [
+        -3.572,
+        3.572
+      ],
+      [
+        0.0,
+        8.643
+      ],
+      [
+        -2.85,
+        3.861
+      ]
+    ]
+  },
+  {
+    "name": "Cottage_roof",
+    "group": "Architecture",
+    "footprint": "",
+    "connections": "",
+    "triangles": 1404,
+    "bounds": [
+      [
+        -3.325,
+        3.325
+      ],
+      [
+        -0.105,
+        2.834
+      ],
+      [
+        -2.637,
+        2.637
+      ]
+    ]
+  },
+  {
+    "name": "Cottage_walls",
+    "group": "Architecture",
+    "footprint": "",
+    "connections": "",
+    "triangles": 3948,
+    "bounds": [
+      [
+        -3.074,
+        3.074
+      ],
+      [
+        0.0,
+        4.735
+      ],
+      [
+        -2.543,
+        2.869
+      ]
+    ]
+  },
+  {
+    "name": "Cottage_blooms",
+    "group": "Architecture",
+    "footprint": "",
+    "connections": "",
+    "triangles": 6120,
+    "bounds": [
+      [
+        -3.13,
+        3.135
+      ],
+      [
+        0.0,
+        3.368
+      ],
+      [
+        2.034,
+        3.078
+      ]
+    ]
+  },
+  {
+    "name": "Cottage",
+    "group": "Village",
+    "footprint": "2x2",
+    "connections": "South entry",
+    "triangles": 11472,
+    "bounds": [
+      [
+        -3.325,
+        3.325
+      ],
+      [
+        0.0,
+        5.844
+      ],
+      [
+        -2.637,
+        3.078
+      ]
+    ]
+  },
+  {
+    "name": "LightTower",
+    "group": "Landmark",
+    "footprint": "",
+    "connections": "",
+    "triangles": 4336,
+    "bounds": [
+      [
+        -2.48,
+        2.48
+      ],
+      [
+        0.0,
+        9.815
+      ],
+      [
+        -2.48,
+        3.227
+      ]
+    ]
+  },
+  {
+    "name": "Beacon",
+    "group": "Landmark",
+    "footprint": "",
+    "connections": "",
+    "triangles": 3460,
+    "bounds": [
+      [
+        -2.079,
+        2.079
+      ],
+      [
+        0.0,
+        4.6
+      ],
+      [
+        -2.079,
+        2.079
+      ]
+    ]
+  },
+  {
+    "name": "Lighthouse",
+    "group": "Landmark",
+    "footprint": "2x2",
+    "connections": "South entry",
+    "triangles": 7796,
+    "bounds": [
+      [
+        -2.48,
+        2.48
+      ],
+      [
+        0.0,
+        14.403
+      ],
+      [
+        -2.48,
+        3.227
+      ]
+    ]
+  },
+  {
+    "name": "Aleppo",
+    "group": "Botany",
+    "footprint": "",
+    "connections": "",
+    "triangles": 3184,
+    "bounds": [
+      [
+        -3.533,
+        3.71
+      ],
+      [
+        -0.046,
+        6.833
+      ],
+      [
+        -3.788,
+        3.788
+      ]
+    ]
+  },
+  {
+    "name": "Olive",
+    "group": "Botany",
+    "footprint": "",
+    "connections": "",
+    "triangles": 3184,
+    "bounds": [
+      [
+        -2.349,
+        2.321
+      ],
+      [
+        -0.071,
+        4.292
+      ],
+      [
+        -2.338,
+        2.297
+      ]
+    ]
+  },
+  {
+    "name": "Cypress",
+    "group": "Botany",
+    "footprint": "",
+    "connections": "",
+    "triangles": 700,
+    "bounds": [
+      [
+        -0.92,
+        0.929
+      ],
+      [
+        0.0,
+        7.005
+      ],
+      [
+        -0.942,
+        0.922
+      ]
+    ]
+  },
+  {
+    "name": "Bush",
+    "group": "Botany",
+    "footprint": "",
+    "connections": "",
+    "triangles": 168,
+    "bounds": [
+      [
+        -0.685,
+        0.908
+      ],
+      [
+        -0.238,
+        1.09
+      ],
+      [
+        -0.826,
+        0.863
+      ]
+    ]
+  },
+  {
+    "name": "Bougainvillea",
+    "group": "Botany",
+    "footprint": "",
+    "connections": "",
+    "triangles": 1820,
+    "bounds": [
+      [
+        -0.89,
+        0.797
+      ],
+      [
+        -0.017,
+        1.284
+      ],
+      [
+        -0.816,
+        0.703
+      ]
+    ]
+  },
+  {
+    "name": "Daisies",
+    "group": "Botany",
+    "footprint": "",
+    "connections": "",
+    "triangles": 222,
+    "bounds": [
+      [
+        -0.873,
+        0.879
+      ],
+      [
+        0.0,
+        0.429
+      ],
+      [
+        -0.532,
+        0.555
+      ]
+    ]
+  },
+  {
+    "name": "Poppies",
+    "group": "Botany",
+    "footprint": "",
+    "connections": "",
+    "triangles": 222,
+    "bounds": [
+      [
+        -0.861,
+        0.809
+      ],
+      [
+        0.0,
+        0.4
+      ],
+      [
+        -0.51,
+        0.464
+      ]
+    ]
+  },
+  {
+    "name": "MeadowFlowers",
+    "group": "Botany",
+    "footprint": "",
+    "connections": "",
+    "triangles": 204,
+    "bounds": [
+      [
+        -1.901,
+        1.764
+      ],
+      [
+        0.009,
+        0.17
+      ],
+      [
+        -1.813,
+        1.968
+      ]
+    ]
+  },
+  {
+    "name": "Rock0",
+    "group": "Geology",
+    "footprint": "",
+    "connections": "",
+    "triangles": 72,
+    "bounds": [
+      [
+        -1.113,
+        1.147
+      ],
+      [
+        -0.569,
+        1.171
+      ],
+      [
+        -0.8,
+        0.892
+      ]
+    ]
+  },
+  {
+    "name": "Rock1",
+    "group": "Geology",
+    "footprint": "",
+    "connections": "",
+    "triangles": 72,
+    "bounds": [
+      [
+        -1.03,
+        1.291
+      ],
+      [
+        -0.674,
+        1.388
+      ],
+      [
+        -0.843,
+        0.872
+      ]
+    ]
+  },
+  {
+    "name": "Rock2",
+    "group": "Geology",
+    "footprint": "",
+    "connections": "",
+    "triangles": 72,
+    "bounds": [
+      [
+        -1.183,
+        1.094
+      ],
+      [
+        -0.53,
+        1.092
+      ],
+      [
+        -0.879,
+        0.915
+      ]
+    ]
+  },
+  {
+    "name": "Steps",
+    "group": "Paths",
+    "footprint": "1x1",
+    "connections": "South +0.00 > North +2.00",
+    "triangles": 1120,
+    "bounds": [
+      [
+        -1.248,
+        1.248
+      ],
+      [
+        -0.155,
+        2.155
+      ],
+      [
+        -2.004,
+        2.008
+      ]
+    ]
+  },
+  {
+    "name": "Pier",
+    "group": "Harbour",
+    "footprint": "1x1",
+    "connections": "North/South",
+    "triangles": 896,
+    "bounds": [
+      [
+        -1.636,
+        1.636
+      ],
+      [
+        -2.281,
+        0.725
+      ],
+      [
+        -2.152,
+        2.006
+      ]
+    ]
+  },
+  {
+    "name": "PierCap",
+    "group": "Harbour",
+    "footprint": "",
+    "connections": "",
+    "triangles": 248,
+    "bounds": [
+      [
+        -1.613,
+        1.613
+      ],
+      [
+        -2.23,
+        0.65
+      ],
+      [
+        -0.189,
+        0.189
+      ]
+    ]
+  },
+  {
+    "name": "Quay",
+    "group": "Geology",
+    "footprint": "",
+    "connections": "",
+    "triangles": 572,
+    "bounds": [
+      [
+        -2.0,
+        2.0
+      ],
+      [
+        -1.861,
+        -0.001
+      ],
+      [
+        -0.475,
+        0.142
+      ]
+    ]
+  },
+  {
+    "name": "Parapet",
+    "group": "Geology",
+    "footprint": "",
+    "connections": "",
+    "triangles": 168,
+    "bounds": [
+      [
+        -1.993,
+        1.993
+      ],
+      [
+        0.007,
+        0.368
+      ],
+      [
+        -0.184,
+        0.184
+      ]
+    ]
+  },
+  {
+    "name": "Cliff",
+    "group": "Geology",
+    "footprint": "4m",
+    "connections": "crest at Y 0",
+    "triangles": 120,
+    "bounds": [
+      [
+        -2.131,
+        2.377
+      ],
+      [
+        -2.248,
+        -0.052
+      ],
+      [
+        -0.824,
+        0.559
+      ]
+    ]
+  },
+  {
+    "name": "Straight",
+    "group": "Paths",
+    "footprint": "1x1",
+    "connections": "Straight",
+    "triangles": 896,
+    "bounds": [
+      [
+        -1.0,
+        1.0
+      ],
+      [
+        -0.023,
+        0.025
+      ],
+      [
+        -2.0,
+        2.0
+      ]
+    ]
+  },
+  {
+    "name": "Corner",
+    "group": "Paths",
+    "footprint": "1x1",
+    "connections": "Corner",
+    "triangles": 896,
+    "bounds": [
+      [
+        -1.0,
+        2.0
+      ],
+      [
+        -0.023,
+        0.025
+      ],
+      [
+        -2.0,
+        1.0
+      ]
+    ]
+  },
+  {
+    "name": "Tee",
+    "group": "Paths",
+    "footprint": "1x1",
+    "connections": "Tee",
+    "triangles": 1120,
+    "bounds": [
+      [
+        -2.0,
+        2.0
+      ],
+      [
+        -0.023,
+        0.025
+      ],
+      [
+        -2.0,
+        1.0
+      ]
+    ]
+  },
+  {
+    "name": "Cross",
+    "group": "Paths",
+    "footprint": "1x1",
+    "connections": "Cross",
+    "triangles": 1344,
+    "bounds": [
+      [
+        -2.0,
+        2.0
+      ],
+      [
+        -0.023,
+        0.025
+      ],
+      [
+        -2.0,
+        2.0
+      ]
+    ]
+  },
+  {
+    "name": "Square",
+    "group": "Paths",
+    "footprint": "1x1",
+    "connections": "Square",
+    "triangles": 1792,
+    "bounds": [
+      [
+        -2.0,
+        2.0
+      ],
+      [
+        -0.023,
+        0.025
+      ],
+      [
+        -2.0,
+        2.0
+      ]
+    ]
+  },
+  {
+    "name": "End",
+    "group": "Paths",
+    "footprint": "1x1",
+    "connections": "End",
+    "triangles": 672,
+    "bounds": [
+      [
+        -1.0,
+        1.0
+      ],
+      [
+        -0.023,
+        0.025
+      ],
+      [
+        -1.0,
+        2.0
+      ]
+    ]
+  },
+  {
+    "name": "Well",
+    "group": "Village",
+    "footprint": "",
+    "connections": "",
+    "triangles": 568,
+    "bounds": [
+      [
+        -1.332,
+        1.332
+      ],
+      [
+        0.013,
+        0.471
+      ],
+      [
+        -1.332,
+        1.332
+      ]
+    ]
+  },
+  {
+    "name": "Boat",
+    "group": "Harbour",
+    "footprint": "",
+    "connections": "",
+    "triangles": 1135,
+    "bounds": [
+      [
+        -1.345,
+        1.341
+      ],
+      [
+        -0.52,
+        4.057
+      ],
+      [
+        -2.744,
+        3.4
+      ]
+    ]
+  },
+  {
+    "name": "Meadow",
+    "group": "Terrain",
+    "footprint": "1x1",
+    "connections": "support below",
+    "triangles": 24,
+    "bounds": [
+      [
+        -2.0,
+        2.0
+      ],
+      [
+        -2.0,
+        0.0
+      ],
+      [
+        -2.0,
+        2.0
+      ]
+    ]
+  },
+  {
+    "name": "Ledge",
+    "group": "Terrain",
+    "footprint": "1x1",
+    "connections": "support below",
+    "triangles": 144,
+    "bounds": [
+      [
+        -2.131,
+        2.377
+      ],
+      [
+        -2.248,
+        0.0
+      ],
+      [
+        -2.0,
+        2.539
+      ]
+    ]
+  },
+  {
+    "name": "Headland",
+    "group": "Terrain",
+    "footprint": "1x1",
+    "connections": "support below",
+    "triangles": 264,
+    "bounds": [
+      [
+        -2.131,
+        2.539
+      ],
+      [
+        -2.248,
+        0.0
+      ],
+      [
+        -2.377,
+        2.539
+      ]
+    ]
+  },
+  {
+    "name": "Cove",
+    "group": "Terrain",
+    "footprint": "1x1",
+    "connections": "support below",
+    "triangles": 264,
+    "bounds": [
+      [
+        -2.539,
+        2.377
+      ],
+      [
+        -2.248,
+        0.0
+      ],
+      [
+        -2.131,
+        2.539
+      ]
+    ]
+  },
+  {
+    "name": "Coast",
+    "group": "Terrain",
+    "footprint": "1x1",
+    "connections": "support below",
+    "triangles": 384,
+    "bounds": [
+      [
+        -2.377,
+        2.539
+      ],
+      [
+        -2.248,
+        0.0
+      ],
+      [
+        -2.539,
+        2.539
+      ]
+    ]
+  }
+]

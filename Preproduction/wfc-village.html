@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>波函数坍缩 · 村庄路网实验</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;color:var(--foreground,light-dark(#233836,#edf2ef));font:14px/1.55 var(--font-sans,"Microsoft YaHei UI","PingFang SC",system-ui,sans-serif);max-width:860px}
+:root{color-scheme:light dark}
+main{display:grid;gap:11px}
+#status,.legend,nav,.line,.key{display:flex;align-items:center}
+#status,.line,nav{justify-content:space-between}
+.legend{gap:16px;font-size:12px}
+.key{gap:6px}
+.box{display:inline-block;width:11px;height:11px;border:2px solid #dd993a;border-radius:3px}
+.box.sky{border-color:#22bdbf}
+#count{font-variant-numeric:tabular-nums;font-weight:650;font-size:13px}
+#map{width:100%;height:auto;display:block;aspect-ratio:2;border-radius:var(--radius,12px)}
+#report{display:flex;align-items:center;gap:14px;min-height:62px;border:1px solid var(--border,#7f988e5c);border-radius:var(--radius,12px);padding:11px 14px}
+#result{min-width:0;flex:1}
+#mainText{font-size:14px;font-weight:650}
+#subText{font-size:12px;opacity:.8;margin-top:2px}
+#choices{display:flex;gap:4px;flex-wrap:wrap;max-width:50%;justify-content:flex-end}
+#choices canvas{width:clamp(24px,4.6vw,36px);height:auto;border-radius:5px}
+.line{gap:16px}
+input{min-width:0;flex:1;accent-color:var(--chart-2,#19a48b);cursor:pointer;margin:0;height:20px}
+#stepLabel{font:12px/1.5 var(--font-mono,monospace);white-space:nowrap;opacity:.85;font-variant-numeric:tabular-nums}
+nav{gap:8px}
+button{color:inherit;font:inherit;font-size:13px;cursor:pointer;background:var(--secondary,#859e9415);border:1px solid var(--border,#83968f55);font-weight:550;min-height:35px;flex:1;border-radius:8px;padding:6px 4px;white-space:nowrap;display:flex;justify-content:center;align-items:center;gap:6px}
+button:not(:disabled):hover{filter:brightness(1.12);border-color:currentColor}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.42;cursor:default}
+button#play{background:var(--primary,#16715f);color:var(--primary-foreground,#fff);border-color:transparent}
+#new{margin-left:auto}
+#icons{display:none}
+button svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:560px){
+ .legend{gap:9px;font-size:11px}.key{gap:4px}
+ #count{font-size:11px}
+ #report{align-items:flex-start;flex-direction:column;gap:7px;min-height:115px;padding:9px 11px}
+ #choices{max-width:100%;justify-content:flex-start}#choices canvas{width:26px}
+ #mainText{font-size:13px}#subText{font-size:12px}
+ nav{gap:5px}button{font-size:12px;gap:3px}button svg{width:12px}main{gap:9px}
+}
+@media(max-width:405px){button svg{display:none}.legend{gap:7px}.key{gap:3px}.box{width:9px;height:9px}}
+</style>
+<main>
+<div id="status">
+ <div class="legend" id="legend"><span class="key"><i class="box"></i>本次选定</span><span class="key"><i class="box sky"></i>观察邻格</span><span>数字为候选数</span></div>
+ <div class="legend" id="roadLegend" style="display:none"></div>
+ <span id="count"></span>
+</div>
+<canvas id="map" width="1344" height="672" aria-label="村庄地图。生成完毕后可点选道路或房子，查看相互连通的区域。"></canvas>
+<div id="report">
+ <div id="result"><div id="mainText"></div><div id="subText"></div></div>
+ <div id="choices" aria-label="观察邻格剩余的可选拼块"></div>
+</div>
+<div class="line"><input type="range" id="scrub" aria-label="拖动查看生成过程" min="0" value="0"><span id="stepLabel"></span></div>
+<nav>
+ <button id="play"><svg viewBox="0 0 20 20"><path id="symbol" d="M5 3L16 10 5 17Z" fill="currentColor"/></svg><span id="playtext">播放</span></button>
+ <button id="next"><svg viewBox="0 0 20 20"><path d="M4 4L13 10 4 16Z M16 4V16"/></svg>下一步</button>
+ <button id="end"><svg viewBox="0 0 20 20"><path d="M2 5L9 10 2 15Z M10 5L17 10 10 15Z"/></svg>看结果</button>
+ <button id="reset"><svg viewBox="0 0 20 20"><path d="M3 9a7 7 0 1 1 2 6M3 4v5h5"/></svg>从头看</button>
+ <button id="new"><svg viewBox="0 0 20 20"><path d="M2 5h2c6 0 6 10 12 10h2m-3-3 3 3-3 3M2 15h2c2 0 3-1 4-2M12 7c1-1 2-2 4-2h2m-3-3 3 3-3 3"/></svg>换地图</button>
+</nav>
+</main>
+<script>
+'use strict';
+
+const W=14,H=7,N=W*H,center=3*W+6;
+const directions=[-W,1,W,-1], side=['上','右','下','左'];
+const types=Array.from({length:16},(_,i)=>i);
+const bits=x=>{let n=0;for(;x;x&=x-1)n++;return n};
+const possible=m=>types.filter(t=>m>>t&1);
+const first=m=>31-Math.clz32(m);
+const neighbors=Array.from({length:N},(_,k)=>directions.map((v,d)=>
+  [k<W,k%W===W-1,k>=N-W,k%W===0][d]?-1:k+v));
+const port=side.map((_,d)=>types.reduce((m,t)=>m|(((t>>d)&1)<<t),0));
+const weight=[6.5,.72,.72,1,.72,2.8,1,1.16,.72,1,2.8,1.16,1,1.16,1.16,.45];
+const entropyCache=new Map();
+function entropy(m){
+  if(entropyCache.has(m))return entropyCache.get(m);
+  let s=0,sw=0;
+  for(let t of possible(m)){s+=weight[t];sw+=weight[t]*Math.log(weight[t])}
+  let h=Math.log(s)-sw/s;entropyCache.set(m,h);return h;
+}
+function randomizer(start){
+  let s=start|0;
+  return ()=>{s=(Math.imul(1664525,s)+1013904223)>>>0;return s/4294967296}
+}
+function generate(seed){
+  const rng=randomizer(seed), map=neighbors.map(list=>list.reduce((m,j,d)=>j<0?m&~port[d]:m,65535));
+  function propagate(queue){
+    for(let h=0;h<queue.length;h++){
+      let k=queue[h];
+      neighbors[k].forEach((j,d)=>{
+        if(j<0)return;
+        let match=port[(d+2)%4];
+        let valid=((map[k]&port[d])?match:0)|((map[k]&~port[d])?~match:0);
+        let reduced=map[j]&valid;
+        if(!reduced)throw new Error("没有可用拼块");
+        if(reduced!==map[j]){map[j]=reduced;queue.push(j)}
+      })
+    }
+  }
+  propagate(Array.from(map.keys()));
+  let frames=[{map:map.slice(),k:-1,changes:[]}];
+  for(let i=0;i<N;i++){
+    let k=-1,best=Infinity;
+    for(let j=0;j<N;j++){
+      if(bits(map[j])<=1)continue;
+      let score=entropy(map[j])+rng()*1e-8;
+      if(score<best){best=score;k=j}
+    }
+    if(k===-1)break;
+    if(!i)k=center;
+    let options=possible(map[k]),pick=rng()*options.reduce((s,t)=>s+weight[t],0);
+    let t=options.find(t=>(pick-=weight[t])<0)??options[options.length-1];
+    if(!i)t=15;
+    let prev=frames[frames.length-1].map;
+    map[k]=1<<t;
+    propagate([k]);
+    let changes=[];
+    neighbors[k].forEach((j,d)=>{
+      if(j>=0&&map[j]!==prev[j])changes.push({j,d,before:bits(prev[j]),after:bits(map[j]),on:!!(t>>d&1)})
+    });
+    changes.sort((a,b)=>Number(b.on)-Number(a.on)||b.before-a.before);
+    frames.push({k,t,map:map.slice(),changes});
+  }
+  return frames;
+}
+function networks(map){
+  let group=Array(N).fill(-1),areas=[];
+  for(let k=0;k<N;k++){
+    if(first(map[k])===0||group[k]!==-1)continue;
+    let cells=[k],homes=0;group[k]=areas.length;
+    for(let h=0;h<cells.length;h++){
+      let i=cells[h],tile=first(map[i]);if(bits(tile)===1)homes++;
+      neighbors[i].forEach((j,d)=>{if((tile>>d&1)&&j>=0&&group[j]<0){group[j]=areas.length;cells.push(j)}})
+    }
+    areas.push({cells,homes})
+  }
+  return {group,areas}
+}
+
+const $=s=>document.getElementById(s),cv=$('map'),ctx=cv.getContext('2d');
+ctx.scale(3,3);
+let seed=451,frames,step=60,net,picked=-1,timer=0;
+const names=['草地','住宅','住宅','弯路','住宅','直路','弯路','丁字路口','住宅','弯路','直路','丁字路口','弯路','丁字路口','丁字路口','十字路口'];
+function tile(c,t,index){
+ const r=randomizer((index+147)*65953+seed*1021),n=max=>(r()*max)|0;
+ const b=(x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(x,y,w,h)};
+ const grass=['#95bf6e','#93bc6a','#9ac371','#9ac16e'];
+ b(0,0,32,32,grass[n(4)]);
+ for(let j=0;j<41;j++){
+   let x=n(31),y=n(31);
+   b(x,y,1+n(2),1,n(2)?'#85b263':'#b0ce79');
+ }
+ function pine(x,y,hue){
+   b(x-4,y+3,10,2,'#719f56');b(x-3,y+5,8,1,'#719f56');
+   b(x-1,y+2,2,4,'#735b3c');
+   let a=hue?['#286249','#358055','#529a59','#82bb62']:['#205949','#287461','#3a905f','#67af6d'];
+   for(let j=0;j<3;j++){
+     let z=y+3-j*3,q=4-j;
+     b(x-q,z-1,2*q+1,2,a[0]);b(x-q+1,z-3,2*q-1,3,a[1]);
+     b(x-q+1,z-3,q,2,a[2]);b(x-1,z-4,3,2,a[2]);b(x-1,z-4,1,2,a[3]);
+   }
+   b(x,y-8,1,2,a[3]);
+ }
+ function flowers(x,y){
+   b(x,y,1,2,'#689e55');b(x-1,y-1,2,1,'#fcf1bb');b(x+2,y+1,1,1,'#ffe087');
+ }
+ if(!t){
+   const kind=n(8);
+   if(kind===0||kind===1){
+     b(4,5,25,24,'#7da45b');b(3,4,25,23,'#b98343');b(4,4,23,21,'#dba94b');
+     for(let j=0;j<5;j++){
+       b(5,6+4*j,21,1,'#f4ce65');b(5,8+4*j,21,1,'#c68c43');
+       for(let k=0;k<4;k++)b(5+n(20),6+4*j,1,2,'#ffe07b');
+     }
+     for(let x of [3,26])for(let y of [3,24]){b(x,y,2,4,'#8d6337');b(x,y,2,1,'#f6de98')}
+   }else if(kind<=5){
+     pine(7+n(4),8+n(4),n(2));pine(20+n(5),10+n(5),n(2));
+     pine(12+n(5),21+n(4),n(2));if(kind===3)pine(25,24,n(2));else flowers(25,24)
+   }else{
+     if(kind===6)pine(21,13,n(2));
+     for(let j=0;j<5;j++)flowers(2+n(27),3+n(26));
+   }
+   return;
+ }
+ for(let [x,y] of [[5,8],[26,8],[5,24],[26,24]]){
+   if(n(7)===0&&bits(t)>1)pine(x,y,n(2));else if(n(4)===0)flowers(x,y);
+ }
+ function lane(width,col){
+   let a=16-width/2;
+   b(a,a,width,width,col);
+   if(t&1)b(a,0,width,16,col);
+   if(t&2)b(16,a,16,width,col);
+   if(t&4)b(a,16,width,16,col);
+   if(t&8)b(0,a,16,width,col);
+ }
+ lane(10,'#bd995a');lane(8,'#f6d78e');lane(6,'#f7df9f');
+ for(let j=0;j<10;j++){
+   let x=n(31),y=n(31);
+   if(((x>=13&&x<19)&&((y<16&&(t&1))||(y>=16&&(t&4))))||((y>=13&&y<19)&&((x<16&&(t&8))||(x>=16&&(t&2)))))b(x,y,2,1,n(2)?'#ebc580':'#ffebb2');
+ }
+ if(bits(t)===1){
+   b(7,11,20,15,'#698d4a');b(6,10,20,15,'#644737');
+   b(7,13,18,10,'#e7b476');b(8,15,15,8,'#ffe4ae');b(14,17,4,8,'#805039');
+   b(15,18,2,6,'#694037');b(16,21,1,1,'#f6c568');
+   for(let x of [9,20]){b(x-1,17,4,5,'#ad754b');b(x,17,2,4,'#487076');b(x,17,2,1,'#bce2d7')}
+   b(4,12,24,4,'#803830');b(5,10,22,4,'#ba5036');b(6,8,20,4,'#d85a38');
+   b(7,6,18,4,'#e86d3c');b(8,5,16,2,'#f29555');b(8,5,15,1,'#ffd180');
+   for(let x=7;x<26;x+=4)b(x,12,2,2,'#d8613e');
+   b(20,3,3,7,'#97523c');b(19,3,5,2,'#ffde9f');b(20,5,1,4,'#d2a06b');
+   b(13,25,6,1,'#ffe0a4');
+ }
+}
+function paintFrame(){
+ const {map,k,changes}=frames[step],done=step===frames.length-1,ob=changes[0];
+ for(let i=0;i<N;i++){
+  ctx.save();ctx.translate(i%W*32,Math.floor(i/W)*32);
+  let m=map[i],count=bits(m);
+  if(count===1){
+    tile(ctx,first(m),i);
+    if(done&&picked>=0&&net.group[i]!==net.group[picked]){ctx.fillStyle='rgba(8,29,38,.63)';ctx.fillRect(0,0,32,32)}
+  }else{
+    ctx.fillStyle='#1b3941';ctx.fillRect(0,0,32,32);
+    ctx.fillStyle=ob&&ob.j===i?'#1f5860':count<=4?'#2d5054':count===8?'#26464e':'#223e46';
+    ctx.fillRect(.4,.4,31.2,31.2);
+    for(let d=0;d<4;d++)if(!(m&~port[d])){
+       ctx.save();ctx.translate(16,16);ctx.rotate(d*Math.PI/2);
+       ctx.fillStyle='#f4d492';ctx.fillRect(-3.5,-16,7,2.4);ctx.fillStyle='#dbbb7c';ctx.fillRect(-2,-13.6,4,1.4);ctx.restore();
+    }
+    ctx.fillStyle=count<=4?'#b5f3dd':count===8?'#b2cfd0':'#90aeb4';
+    ctx.font='600 10.5px Consolas,monospace';ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText(count,16,16.5);
+  }
+  ctx.restore();
+ }
+ function mark(i,ink){
+  let x=i%W*32,y=Math.floor(i/W)*32;
+  ctx.lineWidth=2.9;ctx.strokeStyle='#142e37';ctx.strokeRect(x+1.6,y+1.6,28.8,28.8);
+  ctx.lineWidth=1.8;ctx.strokeStyle=ink;ctx.strokeRect(x+1.6,y+1.6,28.8,28.8);
+ }
+ if(!done&&k>=0){mark(k,'#ffc04d');if(ob)mark(ob.j,'#65f4f2')}
+ if(done&&picked>=0)mark(picked,'#ffce62');
+ cv.style.cursor=done?'pointer':'default';
+}
+
+
+function say(a,b){$('mainText').textContent=a;$('subText').textContent=b}
+function update(){
+ let f=frames[step],done=step===frames.length-1,ob=f.changes[0];
+ if(done&&timer)stop();
+ $('scrub').value=step;
+ $('stepLabel').textContent='第 '+step+' / '+(frames.length-1)+' 步';
+ $('count').textContent='已确定 '+f.map.filter(m=>bits(m)===1).length+' / '+N+' 格';
+ $('playtext').textContent=timer?'暂停':done?'重播':'播放';
+ $('symbol').setAttribute('d',timer?'M5 4H8V16H5Z M12 4H15V16H12Z':'M5 3L16 10 5 17Z');
+ $('next').disabled=$('end').disabled=done;
+ $('legend').style.display=done?'none':'flex';
+ $('roadLegend').style.display=done?'flex':'none';
+ $('roadLegend').textContent=picked<0?'路网检查　·　点击房屋或道路':'亮起的道路和房屋彼此相通';
+ $('choices').replaceChildren();
+ if(done){
+    let areas=net.areas,houseCount=areas.reduce((a,c)=>a+c.homes,0);
+    if(picked>=0){
+      let g=net.group[picked],h=areas[g].homes;
+      say('这片路网连着 '+h+' 栋房子，全村共有 '+houseCount+' 栋。','亮起的区域可以互通。点其他道路切换，点草地取消。');
+    }else{
+      say('每个路口都对上了。全村有 '+areas.length+' 片路网。','点任意房屋或道路，看看沿路能到达哪些地方。');
+    }
+ }else if(!step){
+   say('每条边有路或无路，四条边一共 16 种组合。','地图边缘禁止道路通向外面。第 1 步会在中间放一个十字路口。')
+ }else if(ob){
+   const {j,d,before,after,on}=ob;
+   const dir=side[d],opp=side[(d+2)%4];
+   say((step===1?'预设':'选定')+names[f.t]+'，'+dir+'方邻格的候选从 '+before+' 种减到 '+after+' 种。',
+       '黄框'+dir+'侧'+(on?'有路，蓝框只保留'+opp+'侧有路的拼块。':'没有路，蓝框排除'+opp+'侧有路的拼块。'));
+   for(let t of possible(f.map[j])){
+     let icon=document.createElement('canvas');icon.width=icon.height=96;
+     let c=icon.getContext('2d');c.scale(3,3);tile(c,t,j);
+     let label=names[t]+(t?' · 向'+side.filter((v,d)=>t>>d&1).join('、')+'接路':' · 四面无路');
+     icon.title=label;icon.setAttribute('aria-label',label);$('choices').append(icon)
+   }
+ }else{say('这一格已选定'+names[f.t]+'。','下一步继续选择不确定性最低的格子。')}
+ paintFrame();
+}
+function stop(){clearInterval(timer);timer=0}
+function seek(i){stop();picked=-1;step=+i;update()}
+function setup(){
+ frames=generate(seed);net=networks(frames[frames.length-1].map);
+ $('scrub').max=frames.length-1;seek(step);
+}
+$('play').onclick=()=>{
+ if(timer){stop();update();return}
+ if(step===frames.length-1)step=0;
+ picked=-1;
+ timer=setInterval(()=>{if(step<frames.length-1)step++;update()},235);
+ update();
+};
+$('next').onclick=()=>seek(Math.min(step+1,frames.length-1));
+$('reset').onclick=()=>seek(0);
+$('end').onclick=()=>seek(frames.length-1);
+$('scrub').oninput=e=>seek(e.target.value);
+$('new').onclick=()=>{seed=(seed+7919)%1000003;const end=step===frames.length-1;step=0;setup();seek(end?frames.length-1:Math.round(.63*(frames.length-1)))};
+cv.onclick=e=>{
+ if(step!==frames.length-1)return;
+ let rect=cv.getBoundingClientRect(),x=Math.floor((e.clientX-rect.left)*W/rect.width),y=Math.floor((e.clientY-rect.top)*H/rect.height);
+ let k=x+y*W;picked=net.group[k]<0||picked===k?-1:k;update()
+};
+setup();
+</script>
+</html>

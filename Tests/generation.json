@@ -1,0 +1,1362 @@
+{
+  "tests": [
+    {
+      "seed": 1864,
+      "small": false,
+      "checksum": "b2abdd367c690a21bf4cd084f8738279038fbfbb7e0c9b18e4883d82514990c7",
+      "steps": 59,
+      "route": {
+        "arcs": 8320,
+        "reachable": 29,
+        "roads": 29,
+        "buildings": 4,
+        "steps": 4,
+        "routeLength": 48
+      },
+      "retry": 0,
+      "ms": 24.574
+    },
+    {
+      "seed": 1864,
+      "small": true,
+      "checksum": "d83601ab272c1ee96c564fde200a7485e4a5411f069a7c1e1d9241a79b15c306",
+      "steps": 13,
+      "route": {
+        "arcs": 696,
+        "reachable": 9,
+        "roads": 9,
+        "buildings": 2,
+        "steps": 2,
+        "routeLength": 20
+      },
+      "retry": 0,
+      "ms": 3.44
+    },
+    {
+      "seed": 1047,
+      "small": false,
+      "checksum": "ca505e3c8ec83ac1b34ed14f1d8ff4ffcbd5d4fb2d9a76949decc68d676bcaed",
+      "steps": 75,
+      "route": {
+        "arcs": 8320,
+        "reachable": 31,
+        "roads": 31,
+        "buildings": 5,
+        "steps": 4,
+        "routeLength": 48
+      },
+      "retry": 0,
+      "ms": 15.706
+    },
+    {
+      "seed": 1047,
+      "small": true,
+      "checksum": "4855172940e1c4816404ba4fd8c36ca8e12ac74f81f031a497ac945d1c2e2b81",
+      "steps": 15,
+      "route": {
+        "arcs": 696,
+        "reachable": 8,
+        "roads": 8,
+        "buildings": 2,
+        "steps": 2,
+        "routeLength": 20
+      },
+      "retry": 0,
+      "ms": 0.485
+    },
+    {
+      "seed": 2439,
+      "small": false,
+      "checksum": "e5bf5f1834bfb2a711daa25de21b3821a029333f3afd2d35f46f8f0275128fd8",
+      "steps": 101,
+      "route": {
+        "arcs": 8320,
+        "reachable": 31,
+        "roads": 31,
+        "buildings": 6,
+        "steps": 4,
+        "routeLength": 48
+      },
+      "retry": 0,
+      "ms": 5.173
+    },
+    {
+      "seed": 2439,
+      "small": true,
+      "checksum": "a908cf56ab1c1e752b377de980e7abd1028a8a961f76380975f421a418348b6e",
+      "steps": 14,
+      "route": {
+        "arcs": 696,
+        "reachable": 9,
+        "roads": 9,
+        "buildings": 2,
+        "steps": 2,
+        "routeLength": 20
+      },
+      "retry": 0,
+      "ms": 1.031
+    },
+    {
+      "seed": 1171401,
+      "small": false,
+      "checksum": "0535dd7a7199e174a2c0bebde79472ab5e71a210404818492abfe8a6d958ccff",
+      "steps": 77,
+      "route": {
+        "arcs": 8320,
+        "reachable": 31,
+        "roads": 31,
+        "buildings": 7,
+        "steps": 4,
+        "routeLength": 48
+      },
+      "retry": 0,
+      "ms": 6.612
+    },
+    {
+      "seed": 1171401,
+      "small": true,
+      "checksum": "5b925c765d6633c1def1380874e975630346dd3efc70b145bf5561bff26b070f",
+      "steps": 14,
+      "route": {
+        "arcs": 696,
+        "reachable": 9,
+        "roads": 9,
+        "buildings": 2,
+        "steps": 2,
+        "routeLength": 20
+      },
+      "retry": 0,
+      "ms": 0.527
+    },
+    {
+      "seed": 1561868,
+      "small": false,
+      "checksum": "6e707c88469618b87917cf0c4af6c92a14f3db52b1e41715e6061b740fcc1688",
+      "steps": 67,
+      "route": {
+        "arcs": 8320,
+        "reachable": 32,
+        "roads": 32,
+        "buildings": 8,
+        "steps": 4,
+        "routeLength": 48
+      },
+      "retry": 0,
+      "ms": 9.234
+    },
+    {
+      "seed": 1561868,
+      "small": true,
+      "checksum": "1bcf998b733141612852867dde2ede29a1fa184e60adb08f94a4d0ff4cf22c25",
+      "steps": 12,
+      "route": {
+        "arcs": 696,
+        "reachable": 8,
+        "roads": 8,
+        "buildings": 2,
+        "steps": 2,
+        "routeLength": 20
+      },
+      "retry": 0,
+      "ms": 0.545
+    },
+    {
+      "seed": 1952335,
+      "small": false,
+      "checksum": "d0d14cf28b4fa8d2a8ecf6a1e24819b6787eb3c04ee17774a05ffdb081958350",
+      "steps": 50,
+      "route": {
+        "arcs": 8320,
+        "reachable": 33,
+        "roads": 33,
+        "buildings": 9,
+        "steps": 4,
+        "routeLength": 48
+      },
+      "retry": 0,
+      "ms": 3.583
+    },
+    {
+      "seed": 1952335,
+      "small": true,
+      "checksum": "66849ee564739cebca1228c8f66e969c8c9c1e60a56a014b78a42aa6d108c3db",
+      "steps": 14,
+      "route": {
+        "arcs": 696,
+        "reachable": 8,
+        "roads": 8,
+        "buildings": 2,
+        "steps": 2,
+        "routeLength": 20
+      },
+      "retry": 0,
+      "ms": 0.372
+    },
+    {
+      "seed": 2342802,
+      "small": false,
+      "checksum": "0e3671f7eba73e67b1b7a7e3dcef0b93690936e7f07e807d98044e3166174d6d",
+      "steps": 74,
+      "route": {
+        "arcs": 8320,
+        "reachable": 32,
+        "roads": 32,
+        "buildings": 4,
+        "steps": 4,
+        "routeLength": 48
+      },
+      "retry": 0,
+      "ms": 3.103
+    },
+    {
+      "seed": 2342802,
+      "small": true,
+      "checksum": "43fc84029e80f9ae126884b2b11eb8cc11937aea862ab077a9d4ad0691c5cc03",
+      "steps": 15,
+      "route": {
+        "arcs": 696,
+        "reachable": 8,
+        "roads": 8,
+        "buildings": 2,
+        "steps": 2,
+        "routeLength": 20
+      },
+      "retry": 0,
+      "ms": 0.968
+    },
+    {
+      "seed": 2733269,
+      "small": false,
+      "checksum": "8fbcb0ad9c3c91a565a7050d5bb324cf481af9f5675c233658f55d04633e9895",
+      "steps": 106,
+      "route": {
+        "arcs": 8320,
+        "reachable": 31,
+        "roads": 31,
+        "buildings": 5,
+        "steps": 4,
+        "routeLength": 48
+      },
+      "retry": 0,
+      "ms": 5.217
+    },
+    {
+      "seed": 2733269,
+      "small": true,
+      "checksum": "1660636777326742f5b037cc5e46b5eace29cd875d831c10b662b8c03bad0ff9",
+      "steps": 12,
+      "route": {
+        "arcs": 696,
+        "reachable": 8,
+        "roads": 8,
+        "buildings": 2,
+        "steps": 2,
+        "routeLength": 20
+      },
+      "retry": 0,
+      "ms": 0.35
+    },
+    {
+      "seed": 3123736,
+      "small": false,
+      "checksum": "1dc8029b182fdde1d9e54d26247f4d56eda49baea783e1b70ba86fc7678a2fff",
+      "steps": 80,
+      "route": {
+        "arcs": 8320,
+        "reachable": 31,
+        "roads": 31,
+        "buildings": 6,
+        "steps": 4,
+        "routeLength": 48
+      },
+      "retry": 0,
+      "ms": 6.958
+    },
+    {
+      "seed": 3123736,
+      "small": true,
+      "checksum": "4b23b8758a6929e20c8e57c547ab2acf086384458d748e8c191bf96d4955ad2c",
+      "steps": 13,
+      "route": {
+        "arcs": 696,
+        "reachable": 9,
+        "roads": 9,
+        "buildings": 2,
+        "steps": 2,
+        "routeLength": 20
+      },
+      "retry": 0,
+      "ms": 0.309
+    },
+    {
+      "seed": 3514203,
+      "small": false,
+      "checksum": "961d91edfe0248663e9e15f368bb800875e338bd4a0f119a3a17f410dc0482c2",
+      "steps": 76,
+      "route": {
+        "arcs": 8320,
+        "reachable": 33,
+        "roads": 33,
+        "buildings": 7,
+        "steps": 4,
+        "routeLength": 48
+      },
+      "retry": 0,
+      "ms": 3.559
+    },
+    {
+      "seed": 3514203,
+      "small": true,
+      "checksum": "5e283c2acd30ab1aeb8d2b699eb18a6c0f556623c31964e1c4840d302da4d158",
+      "steps": 15,
+      "route": {
+        "arcs": 696,
+        "reachable": 8,
+        "roads": 8,
+        "buildings": 2,
+        "steps": 2,
+        "routeLength": 20
+      },
+      "retry": 0,
+      "ms": 0.329
+    },
+    {
+      "seed": 3904670,
+      "small": false,
+      "checksum": "996bb45bb60c529ecdd530847da1b7dea0241f0934cc271b88a61065bf17ba5b",
+      "steps": 45,
+      "route": {
+        "arcs": 8320,
+        "reachable": 34,
+        "roads": 34,
+        "buildings": 8,
+        "steps": 4,
+        "routeLength": 48
+      },
+      "retry": 0,
+      "ms": 3.151
+    },
+    {
+      "seed": 3904670,
+      "small": true,
+      "checksum": "9495dbc7c11b8936aad92d7a14bf56d536efc70ba3c2f236cc670ffa497ed546",
+      "steps": 12,
+      "route": {
+        "arcs": 696,
+        "reachable": 8,
+        "roads": 8,
+        "buildings": 2,
+        "steps": 2,
+        "routeLength": 20
+      },
+      "retry": 0,
+      "ms": 0.381
+    },
+    {
+      "seed": 4295137,
+      "small": false,
+      "checksum": "21ef252264d7f19906f3ad20ad9668e6fb8e64f39985dbc3a1e7aa8ca858e8df",
+      "steps": 58,
+      "route": {
+        "arcs": 8320,
+        "reachable": 32,
+        "roads": 32,
+        "buildings": 9,
+        "steps": 4,
+        "routeLength": 48
+      },
+      "retry": 0,
+      "ms": 3.799
+    },
+    {
+      "seed": 4295137,
+      "small": true,
+      "checksum": "87c3dd615b68418a1a58439e2533de604ed2ce5e3f23ae5a7d0dfcb47d4a6aab",
+      "steps": 14,
+      "route": {
+        "arcs": 696,
+        "reachable": 8,
+        "roads": 8,
+        "buildings": 2,
+        "steps": 2,
+        "routeLength": 20
+      },
+      "retry": 0,
+      "ms": 0.306
+    },
+    {
+      "seed": 6637939,
+      "small": false,
+      "checksum": "b9bba9900f93a4eeb3fdd63417efe339d5def347123950c19de527f54650cad3",
+      "steps": 88,
+      "route": {
+        "arcs": 8320,
+        "reachable": 32,
+        "roads": 32,
+        "buildings": 9,
+        "steps": 4,
+        "routeLength": 48
+      },
+      "retry": 0,
+      "ms": 2.729
+    },
+    {
+      "seed": 6637939,
+      "small": true,
+      "checksum": "e841da32450dd875cbbef95321f3dabe95504a2141189f1bf2cb24248aa5f73f",
+      "steps": 13,
+      "route": {
+        "arcs": 696,
+        "reachable": 9,
+        "roads": 9,
+        "buildings": 2,
+        "steps": 2,
+        "routeLength": 20
+      },
+      "retry": 0,
+      "ms": 0.244
+    },
+    {
+      "seed": 13275878,
+      "small": false,
+      "checksum": "a7051e76afee524f12ad7c37005e9890f7669547e9e0afb943ebc001b21ce469",
+      "steps": 70,
+      "route": {
+        "arcs": 8320,
+        "reachable": 33,
+        "roads": 33,
+        "buildings": 8,
+        "steps": 4,
+        "routeLength": 48
+      },
+      "retry": 0,
+      "ms": 3.177
+    },
+    {
+      "seed": 13275878,
+      "small": true,
+      "checksum": "d31e09c6a7a6fa766bcb1cee234a9430f913c65b06dca0d28696b5a546bf3ff6",
+      "steps": 12,
+      "route": {
+        "arcs": 696,
+        "reachable": 8,
+        "roads": 8,
+        "buildings": 2,
+        "steps": 2,
+        "routeLength": 20
+      },
+      "retry": 0,
+      "ms": 0.65
+    },
+    {
+      "seed": 19913817,
+      "small": false,
+      "checksum": "4cece8c967d81bc1588e9b723a07d88d074473c050c7092b8e89b09fe9cf56f1",
+      "steps": 69,
+      "route": {
+        "arcs": 8320,
+        "reachable": 30,
+        "roads": 30,
+        "buildings": 7,
+        "steps": 4,
+        "routeLength": 48
+      },
+      "retry": 0,
+      "ms": 2.277
+    },
+    {
+      "seed": 19913817,
+      "small": true,
+      "checksum": "25d86558ffa0755adea01f47f757803e610cd4664c345c76eec0cd6a4c524f88",
+      "steps": 15,
+      "route": {
+        "arcs": 696,
+        "reachable": 8,
+        "roads": 8,
+        "buildings": 2,
+        "steps": 2,
+        "routeLength": 20
+      },
+      "retry": 0,
+      "ms": 0.43
+    },
+    {
+      "seed": 26551756,
+      "small": false,
+      "checksum": "63bedbf94f06c177ec50d06504fa68eacc907ff5b37c9f1e6877c0d25fb07382",
+      "steps": 78,
+      "route": {
+        "arcs": 8320,
+        "reachable": 31,
+        "roads": 31,
+        "buildings": 6,
+        "steps": 4,
+        "routeLength": 48
+      },
+      "retry": 0,
+      "ms": 3.054
+    },
+    {
+      "seed": 26551756,
+      "small": true,
+      "checksum": "477778cc40906511ea50209c8b94aaec7df25779bf890fc61fca34615316e08c",
+      "steps": 14,
+      "route": {
+        "arcs": 696,
+        "reachable": 8,
+        "roads": 8,
+        "buildings": 2,
+        "steps": 2,
+        "routeLength": 20
+      },
+      "retry": 0,
+      "ms": 0.306
+    },
+    {
+      "seed": 33189695,
+      "small": false,
+      "checksum": "452047675d717283dcc1efae5885c487923d42b7882e0c21f8842e016adf0a1c",
+      "steps": 59,
+      "route": {
+        "arcs": 8320,
+        "reachable": 30,
+        "roads": 30,
+        "buildings": 5,
+        "steps": 4,
+        "routeLength": 48
+      },
+      "retry": 0,
+      "ms": 2.918
+    },
+    {
+      "seed": 33189695,
+      "small": true,
+      "checksum": "e30702eedaec73479fa8b6f64b94423774c94da26e42089fcb8b071fcfbbb466",
+      "steps": 12,
+      "route": {
+        "arcs": 696,
+        "reachable": 8,
+        "roads": 8,
+        "buildings": 2,
+        "steps": 2,
+        "routeLength": 20
+      },
+      "retry": 0,
+      "ms": 0.267
+    },
+    {
+      "seed": 39827634,
+      "small": false,
+      "checksum": "62945c7a840f0039155b4e1e4788c6511bacc050d985f375973aa083c8887f5d",
+      "steps": 107,
+      "route": {
+        "arcs": 8320,
+        "reachable": 31,
+        "roads": 31,
+        "buildings": 4,
+        "steps": 4,
+        "routeLength": 48
+      },
+      "retry": 0,
+      "ms": 2.361
+    },
+    {
+      "seed": 39827634,
+      "small": true,
+      "checksum": "f698229e298cc80c3f16f15e787170f109db16ba4a2cafddf390c12c342d0eea",
+      "steps": 14,
+      "route": {
+        "arcs": 696,
+        "reachable": 9,
+        "roads": 9,
+        "buildings": 2,
+        "steps": 2,
+        "routeLength": 20
+      },
+      "retry": 0,
+      "ms": 0.24
+    },
+    {
+      "seed": 46465573,
+      "small": false,
+      "checksum": "fddeca2bdeb9cad4ba089bcf1d96869c6a328cb0eb3fd1bab33b16846657ff43",
+      "steps": 59,
+      "route": {
+        "arcs": 8320,
+        "reachable": 35,
+        "roads": 35,
+        "buildings": 9,
+        "steps": 4,
+        "routeLength": 48
+      },
+      "retry": 0,
+      "ms": 1.517
+    },
+    {
+      "seed": 46465573,
+      "small": true,
+      "checksum": "6cfad7e1eee009b5cec090b86839d51ff206d5764341f312f4ad614e754da815",
+      "steps": 14,
+      "route": {
+        "arcs": 696,
+        "reachable": 8,
+        "roads": 8,
+        "buildings": 2,
+        "steps": 2,
+        "routeLength": 20
+      },
+      "retry": 0,
+      "ms": 0.172
+    },
+    {
+      "seed": 53103512,
+      "small": false,
+      "checksum": "3cd42216dc0ce89b038f020c2e1cb4a3d30dbe4f31214200849992c45d9c8f92",
+      "steps": 62,
+      "route": {
+        "arcs": 8320,
+        "reachable": 34,
+        "roads": 34,
+        "buildings": 8,
+        "steps": 4,
+        "routeLength": 48
+      },
+      "retry": 0,
+      "ms": 1.972
+    },
+    {
+      "seed": 53103512,
+      "small": true,
+      "checksum": "2b7c3db6ba4638a429c03167f57ca0cb27f660d51c375a55651b96092c497e48",
+      "steps": 12,
+      "route": {
+        "arcs": 696,
+        "reachable": 8,
+        "roads": 8,
+        "buildings": 2,
+        "steps": 2,
+        "routeLength": 20
+      },
+      "retry": 0,
+      "ms": 0.277
+    },
+    {
+      "seed": 59741451,
+      "small": false,
+      "checksum": "745a1218b65b8209deec4bba1d3d85e753a970bf2a813906b1e7d48081d9a35d",
+      "steps": 77,
+      "route": {
+        "arcs": 8320,
+        "reachable": 31,
+        "roads": 31,
+        "buildings": 7,
+        "steps": 4,
+        "routeLength": 48
+      },
+      "retry": 0,
+      "ms": 2.801
+    },
+    {
+      "seed": 59741451,
+      "small": true,
+      "checksum": "17f8dfcfb1be6d84eb4452a5584ccd7388af9fbb44a93bb8a36487c03cde5606",
+      "steps": 15,
+      "route": {
+        "arcs": 696,
+        "reachable": 8,
+        "roads": 8,
+        "buildings": 2,
+        "steps": 2,
+        "routeLength": 20
+      },
+      "retry": 0,
+      "ms": 0.195
+    },
+    {
+      "seed": 66379390,
+      "small": false,
+      "checksum": "4f941abd5a451819389b87e1a713dc14f1d62ca7f81c12813f8cece08b8cb822",
+      "steps": 54,
+      "route": {
+        "arcs": 8320,
+        "reachable": 31,
+        "roads": 31,
+        "buildings": 6,
+        "steps": 4,
+        "routeLength": 48
+      },
+      "retry": 0,
+      "ms": 2.067
+    },
+    {
+      "seed": 66379390,
+      "small": true,
+      "checksum": "7b726d131e698984d0c90776ab42f15f8e0801c833bf57ca164743509cd042e6",
+      "steps": 14,
+      "route": {
+        "arcs": 696,
+        "reachable": 8,
+        "roads": 8,
+        "buildings": 2,
+        "steps": 2,
+        "routeLength": 20
+      },
+      "retry": 0,
+      "ms": 0.252
+    },
+    {
+      "seed": 73017329,
+      "small": false,
+      "checksum": "bc9720f63606977204407a0d90a24d4fd1413b973e40f0ba5e5b35b24534cb7e",
+      "steps": 104,
+      "route": {
+        "arcs": 8320,
+        "reachable": 31,
+        "roads": 31,
+        "buildings": 5,
+        "steps": 4,
+        "routeLength": 48
+      },
+      "retry": 0,
+      "ms": 1.96
+    },
+    {
+      "seed": 73017329,
+      "small": true,
+      "checksum": "4ac83d20ca52b837699872689048a1ef3b5d32001232fc36274deb251d3ffe1b",
+      "steps": 12,
+      "route": {
+        "arcs": 696,
+        "reachable": 8,
+        "roads": 8,
+        "buildings": 2,
+        "steps": 2,
+        "routeLength": 20
+      },
+      "retry": 0,
+      "ms": 0.145
+    },
+    {
+      "seed": 79655268,
+      "small": false,
+      "checksum": "a50f9d14b281bff3047176add1f5dedab08d054ad4bf409c644750f0e9e224db",
+      "steps": 86,
+      "route": {
+        "arcs": 8320,
+        "reachable": 31,
+        "roads": 31,
+        "buildings": 4,
+        "steps": 4,
+        "routeLength": 48
+      },
+      "retry": 0,
+      "ms": 1.543
+    },
+    {
+      "seed": 79655268,
+      "small": true,
+      "checksum": "6a2add0361a32b40acd62e4617e05a9183d649279d85e23f6cf8b77f50b5a2d9",
+      "steps": 15,
+      "route": {
+        "arcs": 696,
+        "reachable": 8,
+        "roads": 8,
+        "buildings": 2,
+        "steps": 2,
+        "routeLength": 20
+      },
+      "retry": 0,
+      "ms": 0.251
+    },
+    {
+      "seed": 86293207,
+      "small": false,
+      "checksum": "f4b31b0471555cec39c71dcba9ae340ecd70027b39d502ea41e61b8651d3ac90",
+      "steps": 63,
+      "route": {
+        "arcs": 8320,
+        "reachable": 33,
+        "roads": 33,
+        "buildings": 9,
+        "steps": 4,
+        "routeLength": 48
+      },
+      "retry": 0,
+      "ms": 4.056
+    },
+    {
+      "seed": 86293207,
+      "small": true,
+      "checksum": "62cb9ef9343e1db5728eda9c07e3ae9e7fec219a4d594540f69956dacd00e4a7",
+      "steps": 14,
+      "route": {
+        "arcs": 696,
+        "reachable": 8,
+        "roads": 8,
+        "buildings": 2,
+        "steps": 2,
+        "routeLength": 20
+      },
+      "retry": 0,
+      "ms": 0.246
+    },
+    {
+      "seed": 92931146,
+      "small": false,
+      "checksum": "9ad2ed5bc981677a95b8ff3799636d85f40fd951648316bcb22ad4fbc12298c3",
+      "steps": 77,
+      "route": {
+        "arcs": 8320,
+        "reachable": 30,
+        "roads": 30,
+        "buildings": 8,
+        "steps": 4,
+        "routeLength": 48
+      },
+      "retry": 0,
+      "ms": 1.933
+    },
+    {
+      "seed": 92931146,
+      "small": true,
+      "checksum": "014bf9d2fa22ebf92fbf50db1eaee3bddabb2c0991d53479fffae18880fe713d",
+      "steps": 12,
+      "route": {
+        "arcs": 696,
+        "reachable": 8,
+        "roads": 8,
+        "buildings": 2,
+        "steps": 2,
+        "routeLength": 20
+      },
+      "retry": 0,
+      "ms": 0.209
+    },
+    {
+      "seed": 99569085,
+      "small": false,
+      "checksum": "762d969ff520c4a71f5cbad55e372a36c355d87f8046978a968442e9ef9a50c3",
+      "steps": 57,
+      "route": {
+        "arcs": 8320,
+        "reachable": 31,
+        "roads": 31,
+        "buildings": 7,
+        "steps": 4,
+        "routeLength": 48
+      },
+      "retry": 0,
+      "ms": 1.456
+    },
+    {
+      "seed": 99569085,
+      "small": true,
+      "checksum": "aefc84318e42bf266229b5c0ce088728b7a30b95c3d158bd96dcf89cca487740",
+      "steps": 15,
+      "route": {
+        "arcs": 696,
+        "reachable": 8,
+        "roads": 8,
+        "buildings": 2,
+        "steps": 2,
+        "routeLength": 20
+      },
+      "retry": 0,
+      "ms": 0.226
+    },
+    {
+      "seed": 6207024,
+      "small": false,
+      "checksum": "32f522313cbcd9fc6864c5046f8de5b76fdf67600aaf52bad01e84a99219e1e0",
+      "steps": 102,
+      "route": {
+        "arcs": 8320,
+        "reachable": 32,
+        "roads": 32,
+        "buildings": 6,
+        "steps": 4,
+        "routeLength": 48
+      },
+      "retry": 0,
+      "ms": 2.371
+    },
+    {
+      "seed": 6207024,
+      "small": true,
+      "checksum": "12f5a7acc3ce16076b34927a833a7e9e9f72b813782f08379be965b6b4db0c26",
+      "steps": 15,
+      "route": {
+        "arcs": 696,
+        "reachable": 8,
+        "roads": 8,
+        "buildings": 2,
+        "steps": 2,
+        "routeLength": 20
+      },
+      "retry": 0,
+      "ms": 0.197
+    },
+    {
+      "seed": 12844963,
+      "small": false,
+      "checksum": "25f3813e29af63a9e172d8cd08058a18db4374ef56e3f4b52da48fa6ca8e7031",
+      "steps": 77,
+      "route": {
+        "arcs": 8320,
+        "reachable": 30,
+        "roads": 30,
+        "buildings": 5,
+        "steps": 4,
+        "routeLength": 48
+      },
+      "retry": 0,
+      "ms": 1.887
+    },
+    {
+      "seed": 12844963,
+      "small": true,
+      "checksum": "b8d3a3ff26c1c9b7e714ae0e4787622dcfd21dc2b0ece5c4a9a43537cffc8e97",
+      "steps": 14,
+      "route": {
+        "arcs": 696,
+        "reachable": 8,
+        "roads": 8,
+        "buildings": 2,
+        "steps": 2,
+        "routeLength": 20
+      },
+      "retry": 0,
+      "ms": 0.17
+    },
+    {
+      "seed": 19482902,
+      "small": false,
+      "checksum": "d35b6d8fd0ae7640803c44bf3be78e4487870e694a46986f55e0faf6cc916b0b",
+      "steps": 72,
+      "route": {
+        "arcs": 8320,
+        "reachable": 31,
+        "roads": 31,
+        "buildings": 4,
+        "steps": 4,
+        "routeLength": 48
+      },
+      "retry": 0,
+      "ms": 2.311
+    },
+    {
+      "seed": 19482902,
+      "small": true,
+      "checksum": "ac09e91574be447b8a79633e99caee37f26f0710b0a72847259967792755875b",
+      "steps": 12,
+      "route": {
+        "arcs": 696,
+        "reachable": 8,
+        "roads": 8,
+        "buildings": 2,
+        "steps": 2,
+        "routeLength": 20
+      },
+      "retry": 0,
+      "ms": 0.202
+    },
+    {
+      "seed": 26120841,
+      "small": false,
+      "checksum": "a8871ace0bbee4aaacc75821601bf86c91f99582bde213cbb2c9803bab79efa8",
+      "steps": 67,
+      "route": {
+        "arcs": 8320,
+        "reachable": 32,
+        "roads": 32,
+        "buildings": 9,
+        "steps": 4,
+        "routeLength": 48
+      },
+      "retry": 0,
+      "ms": 1.813
+    },
+    {
+      "seed": 26120841,
+      "small": true,
+      "checksum": "6ce71d5ddb90ae9f24e7e4692400579a2c1b5731da64ec9aebfad41d1a5a49b5",
+      "steps": 15,
+      "route": {
+        "arcs": 696,
+        "reachable": 8,
+        "roads": 8,
+        "buildings": 2,
+        "steps": 2,
+        "routeLength": 20
+      },
+      "retry": 0,
+      "ms": 0.206
+    },
+    {
+      "seed": 32758780,
+      "small": false,
+      "checksum": "de332e5f23176b6f82934398ac29c5f62613a9c2369762f0cfdea59afee0fa6c",
+      "steps": 55,
+      "route": {
+        "arcs": 8320,
+        "reachable": 30,
+        "roads": 30,
+        "buildings": 8,
+        "steps": 4,
+        "routeLength": 48
+      },
+      "retry": 0,
+      "ms": 1.46
+    },
+    {
+      "seed": 32758780,
+      "small": true,
+      "checksum": "0ea8e17c285f17b840d80fa90c6c7a7789c601f3519427eb66344ec7338fc1eb",
+      "steps": 14,
+      "route": {
+        "arcs": 696,
+        "reachable": 8,
+        "roads": 8,
+        "buildings": 2,
+        "steps": 2,
+        "routeLength": 20
+      },
+      "retry": 0,
+      "ms": 0.334
+    },
+    {
+      "seed": 39396719,
+      "small": false,
+      "checksum": "cd9fb25a546238836cbc01f60260a9c116ed7f571efe24e09fa7d942e5c3e555",
+      "steps": 95,
+      "route": {
+        "arcs": 8320,
+        "reachable": 32,
+        "roads": 32,
+        "buildings": 7,
+        "steps": 4,
+        "routeLength": 48
+      },
+      "retry": 0,
+      "ms": 2.571
+    },
+    {
+      "seed": 39396719,
+      "small": true,
+      "checksum": "bb9c532e525565f5639d3b8d327dc06dd2031f450e9929ce4a0b9843eac0e9f6",
+      "steps": 12,
+      "route": {
+        "arcs": 696,
+        "reachable": 8,
+        "roads": 8,
+        "buildings": 2,
+        "steps": 2,
+        "routeLength": 20
+      },
+      "retry": 0,
+      "ms": 0.204
+    },
+    {
+      "seed": 46034658,
+      "small": false,
+      "checksum": "30b445bf4be5ed73978c482b92b7c6abb8094de6e257b295b87e9a6952f63413",
+      "steps": 79,
+      "route": {
+        "arcs": 8320,
+        "reachable": 32,
+        "roads": 32,
+        "buildings": 6,
+        "steps": 4,
+        "routeLength": 48
+      },
+      "retry": 0,
+      "ms": 2.826
+    },
+    {
+      "seed": 46034658,
+      "small": true,
+      "checksum": "7994d44222f43d04735bb55efa06dcc70106e94907e22e073f367970cbec6a3b",
+      "steps": 14,
+      "route": {
+        "arcs": 696,
+        "reachable": 9,
+        "roads": 9,
+        "buildings": 2,
+        "steps": 2,
+        "routeLength": 20
+      },
+      "retry": 0,
+      "ms": 0.172
+    },
+    {
+      "seed": 52672597,
+      "small": false,
+      "checksum": "b6709ccf936fd9f030ba40c0ac67e17ff2a9a79db9433e801ab5e4ed26d99ba7",
+      "steps": 74,
+      "route": {
+        "arcs": 8320,
+        "reachable": 29,
+        "roads": 29,
+        "buildings": 5,
+        "steps": 4,
+        "routeLength": 48
+      },
+      "retry": 0,
+      "ms": 2.658
+    },
+    {
+      "seed": 52672597,
+      "small": true,
+      "checksum": "b77a6784a51c84946c258457ae03aa67bb5f9f069557d9096ba5c162e0d265bd",
+      "steps": 14,
+      "route": {
+        "arcs": 696,
+        "reachable": 8,
+        "roads": 8,
+        "buildings": 2,
+        "steps": 2,
+        "routeLength": 20
+      },
+      "retry": 0,
+      "ms": 0.171
+    },
+    {
+      "seed": 59310536,
+      "small": false,
+      "checksum": "13db7e08cf3e0820d3ef27a9a528361034f07da50b10cd97e816c96150176dc2",
+      "steps": 84,
+      "route": {
+        "arcs": 8320,
+        "reachable": 32,
+        "roads": 32,
+        "buildings": 4,
+        "steps": 4,
+        "routeLength": 48
+      },
+      "retry": 0,
+      "ms": 3.359
+    },
+    {
+      "seed": 59310536,
+      "small": true,
+      "checksum": "2687ffb70a0f1eb8b55f07fbabbc01ca64df29fe457809867955d3f52d0c15cd",
+      "steps": 12,
+      "route": {
+        "arcs": 696,
+        "reachable": 8,
+        "roads": 8,
+        "buildings": 2,
+        "steps": 2,
+        "routeLength": 20
+      },
+      "retry": 0,
+      "ms": 0.308
+    },
+    {
+      "seed": 65948475,
+      "small": false,
+      "checksum": "2e0c4760e907098604036087f7d9ff59bac235077b55cd3db340b8ce41ab5ce0",
+      "steps": 54,
+      "route": {
+        "arcs": 8320,
+        "reachable": 32,
+        "roads": 32,
+        "buildings": 9,
+        "steps": 4,
+        "routeLength": 48
+      },
+      "retry": 0,
+      "ms": 1.921
+    },
+    {
+      "seed": 65948475,
+      "small": true,
+      "checksum": "0d67f7f225e14689d282802f0e0e92044822ad0a6a9d9ba25abfe8a1fcff89d4",
+      "steps": 14,
+      "route": {
+        "arcs": 696,
+        "reachable": 9,
+        "roads": 9,
+        "buildings": 2,
+        "steps": 2,
+        "routeLength": 20
+      },
+      "retry": 0,
+      "ms": 0.244
+    },
+    {
+      "seed": 72586414,
+      "small": false,
+      "checksum": "d411a6ceb4db4229a0067472e20c50aefde9b0fc732c5c6643891fdb2ca33c38",
+      "steps": 94,
+      "route": {
+        "arcs": 8320,
+        "reachable": 32,
+        "roads": 32,
+        "buildings": 8,
+        "steps": 4,
+        "routeLength": 48
+      },
+      "retry": 0,
+      "ms": 2.91
+    },
+    {
+      "seed": 72586414,
+      "small": true,
+      "checksum": "437e651e441c0cb789ed40e4095565a3a07b888b327ecd210212148a6851cbba",
+      "steps": 14,
+      "route": {
+        "arcs": 696,
+        "reachable": 8,
+        "roads": 8,
+        "buildings": 2,
+        "steps": 2,
+        "routeLength": 20
+      },
+      "retry": 0,
+      "ms": 0.312
+    },
+    {
+      "seed": 79224353,
+      "small": false,
+      "checksum": "d5463176bd2d8aa0e8cbf5b5402aadaddee05bfad3d9d697521aa2623a68f1ee",
+      "steps": 72,
+      "route": {
+        "arcs": 8320,
+        "reachable": 31,
+        "roads": 31,
+        "buildings": 7,
+        "steps": 4,
+        "routeLength": 48
+      },
+      "retry": 0,
+      "ms": 2.265
+    },
+    {
+      "seed": 79224353,
+      "small": true,
+      "checksum": "e9b941fbf9c88b6352b250f4a5ac8aa6b12b4ebac0071fee1ba2cd89d696d804",
+      "steps": 12,
+      "route": {
+        "arcs": 696,
+        "reachable": 8,
+        "roads": 8,
+        "buildings": 2,
+        "steps": 2,
+        "routeLength": 20
+      },
+      "retry": 0,
+      "ms": 0.223
+    },
+    {
+      "seed": 85862292,
+      "small": false,
+      "checksum": "af7e12c5788d698d7e8fdc188850cff43cd8e1f08d8d5dcfd4ed649590b7556a",
+      "steps": 67,
+      "route": {
+        "arcs": 8320,
+        "reachable": 32,
+        "roads": 32,
+        "buildings": 6,
+        "steps": 4,
+        "routeLength": 48
+      },
+      "retry": 0,
+      "ms": 2.169
+    },
+    {
+      "seed": 85862292,
+      "small": true,
+      "checksum": "3d5013a98105c79007f3c37941e9eb86e5d01dd73806b7e1910601cbac6d5a9e",
+      "steps": 15,
+      "route": {
+        "arcs": 696,
+        "reachable": 8,
+        "roads": 8,
+        "buildings": 2,
+        "steps": 2,
+        "routeLength": 20
+      },
+      "retry": 0,
+      "ms": 0.287
+    },
+    {
+      "seed": 92500231,
+      "small": false,
+      "checksum": "5c083e68b9fc60ff3fafda7c475970200ba11a2411351a1c891a27ad191488f7",
+      "steps": 80,
+      "route": {
+        "arcs": 8320,
+        "reachable": 31,
+        "roads": 31,
+        "buildings": 5,
+        "steps": 4,
+        "routeLength": 48
+      },
+      "retry": 0,
+      "ms": 2.732
+    },
+    {
+      "seed": 92500231,
+      "small": true,
+      "checksum": "bbd27881b5bf200f2789f293bebd89bf531a5d3e6f4b75cbf767d3db880049e0",
+      "steps": 13,
+      "route": {
+        "arcs": 696,
+        "reachable": 9,
+        "roads": 9,
+        "buildings": 2,
+        "steps": 2,
+        "routeLength": 20
+      },
+      "retry": 0,
+      "ms": 0.311
+    },
+    {
+      "seed": 99138170,
+      "small": false,
+      "checksum": "20a57be1be54d50dd9dbd56a7ca209e575693d3cbc4fb07ff878df63c7a33824",
+      "steps": 63,
+      "route": {
+        "arcs": 8320,
+        "reachable": 29,
+        "roads": 29,
+        "buildings": 4,
+        "steps": 4,
+        "routeLength": 48
+      },
+      "retry": 0,
+      "ms": 2.308
+    },
+    {
+      "seed": 99138170,
+      "small": true,
+      "checksum": "b90e877187387c29ed736f4b8047d56efc220716a1e4cd098655c7f26563e6d1",
+      "steps": 12,
+      "route": {
+        "arcs": 696,
+        "reachable": 8,
+        "roads": 8,
+        "buildings": 2,
+        "steps": 2,
+        "routeLength": 20
+      },
+      "retry": 0,
+      "ms": 0.225
+    }
+  ],
+  "count": 1024,
+  "checks": 4616192,
+  "connected": 1024,
+  "errors": [],
+  "stairs": 9,
+  "islands": 1024,
+  "retries": 16,
+  "backtracks": 0,
+  "milliseconds": {
+    "median": 1.19,
+    "p95": 3.57,
+    "max": 24.57
+  },
+  "rejectedBrokenRoute": true
+}

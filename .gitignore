@@ -1,0 +1,27 @@
+# Installed modules and local configuration
+node_modules/
+.env
+.env.*
+!.env.example
+*.local
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Working captures, Blender backups, and diagnostic output
+**/Tests/work/
+**/Tests/*.png
+**/Tests/*.log
+*.blend[0-9]*
+*.blend@
+__pycache__/
+*.py[cod]
+*.tmp
+*.log
+
+# Distribution archives and the high-bitrate master. The gallery uses Tour.mp4.
+/Releases/
+/Preproduction/*.zip
+/Gallery/LighthouseBay.mp4

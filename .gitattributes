@@ -1,0 +1,16 @@
+* text=auto eol=lf
+*.blend binary
+*.glb binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.avif binary
+*.mp4 binary
+*.zip binary
+
+# Standalone builds include the bundled renderer, shaders and model data.
+/LighthouseBay.html -diff linguist-generated=true
+/TideLab/TideLab.html -diff linguist-generated=true
+/References.html -diff linguist-generated=true
+/Artbook.html linguist-generated=true

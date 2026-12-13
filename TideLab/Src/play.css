@@ -1,0 +1,35 @@
+#growTools{display:flex;flex-direction:column;align-items:center;gap:11px}
+.tinyTip{background:#10384bd9;color:#fffef5;font-size:13px;line-height:1.6;padding:6px 15px;border-radius:20px;box-shadow:0 4px 13px #08374c22;white-space:nowrap}
+.tidePair button{width:auto;min-width:36px;gap:6px;font-size:13px;padding:0 11px}
+.tidePair svg{width:17px}#portUndo,#portRedo{padding:0 10px}
+#portUndo:disabled,#portRedo:disabled{opacity:.35}
+.portbar button.active{background:#097f73}
+#classic #grow{color:#086d63;background:#dff1e7}
+#ui .portbar i{margin:0 3px}
+#ui .tinyTip{pointer-events:none}
+body.grow .corner{bottom:var(--offset)}
+body.grow #guide{bottom:var(--offset)}
+body.grow #notice{position:absolute;bottom:calc(100% + 6px);white-space:nowrap;font-size:12px}
+body.grow #notice:not([hidden])+#reel+#growTools>.tinyTip{opacity:0}
+body.grow #bay{cursor:crosshair}
+@media(max-width:1120px){#classic button{padding:0 10px;font-size:12.5px}}
+@media(max-width:950px){.corner{display:none}.tidePair button{padding:0 9px}}
+@media(max-width:820px){.tidePair button{min-width:0;padding:0 9px;font-size:12px}.tidePair svg{width:15px}#classic button{padding:0 8px;gap:4px;font-size:12px}body.grow #guide{display:none}}
+@media(max-width:705px){#sample svg{display:none}.mast em{display:none}.mast h1{font-size:21px}.mast .sigil{width:28px}.mast{gap:3px}.tidePair button{padding:0 7px}#guide{display:none}#classic button{font-size:11px;padding:4px 5px}}
+@media(max-width:640px){
+ .mast{display:none}
+ .north{left:var(--offset);right:var(--offset);justify-content:space-between}
+ .north .seedBox{order:-1}
+ .north .tidePair button{min-width:0;width:auto;gap:4px;padding:0 8px}
+ .tidePair button svg{width:16px}
+ #growTools{gap:7px}#ui .portbar{gap:0;padding:4px}
+ .portbar button{padding:4px 3px;min-width:45px;font-size:11px;min-height:45px}
+ #portUndo,#portRedo{padding:0 4px;min-width:33px}
+ #ui .portbar i{margin:0 2px}#ui .tinyTip{font-size:12px;padding:5px 12px}
+ #classic button{min-width:46px;gap:4px}
+ body.grow #notice{max-width:94vw;white-space:normal;width:max-content;bottom:calc(100% - 28px)}
+ .east{top:64px}
+}
+@media(max-width:370px){.north .tidePair button{padding:0 6px;font-size:11px}.tidePair button svg{display:none}#classic button{min-width:40px;padding:4px 3px}.portbar button{min-width:40px}#portUndo,#portRedo{min-width:29px}}
+@media(max-height:570px){#growTools{gap:5px}#ui .tinyTip{padding:3px 11px;font-size:11px}#guide{display:none}#ui .portbar button{min-height:33px;font-size:12px}#ui .portbar{padding:4px}.east{top:48%}.mast{display:none}.north{left:var(--offset);justify-content:space-between}.north .seedBox{order:-1}.north .tidePair{margin-left:auto}}
+@media(max-height:570px) and (max-width:640px){#ui .portbar button{font-size:10px}#ui .modes button{flex-direction:row}#ui .modes svg{width:14px;height:14px}#ui .modes{gap:1px}#ui .modes button{gap:2px;min-width:24px;padding:4px 5px}#classic button svg{display:none}.east{gap:0;top:44%}.east button{min-height:26px}}
