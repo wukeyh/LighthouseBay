@@ -504,7 +504,7 @@ def hide_lines():
                 space.shading.type='SOLID';space.shading.color_type='VERTEX';space.shading.light='STUDIO'
                 space.shading.show_cavity=True;space.shading.cavity_type='WORLD'
                 space.overlay.show_overlays=False;space.region_3d.view_distance=89;space.clip_end=1000
-def makeCatalog():
+def makeCatalog(stem='BayKit',index_file='catalog.json'):
     sc=bpy.context.scene;sc.name='Lighthouse Bay • Model library'
     mat=material()
     families={}
@@ -532,9 +532,9 @@ def makeCatalog():
             triangles=sum(len(t)-2 for t in f),bounds=[[round(min(u[i] for u in v),3),round(max(u[i] for u in v),3)] for i in range(3)]))
     hide_lines()
     bpy.context.preferences.filepaths.save_version=0
-    bpy.ops.wm.save_as_mainfile(filepath=str(out/'BayKit.blend'),compress=True)
-    opts=dict(filepath=str(out/'BayKit.glb'),export_format='GLB',export_yup=True,export_materials='EXPORT',export_extras=True,export_normals=True,export_vertex_color='ACTIVE',export_apply=True)
+    bpy.ops.wm.save_as_mainfile(filepath=str(out/(stem+'.blend')),compress=True)
+    opts=dict(filepath=str(out/(stem+'.glb')),export_format='GLB',export_yup=True,export_materials='EXPORT',export_extras=True,export_normals=True,export_vertex_color='ACTIVE',export_apply=True)
     bpy.ops.export_scene.gltf(**opts)
-    (out/'catalog.json').write_text(json.dumps(catalog,ensure_ascii=False,indent=2),encoding='utf8')
+    (out/index_file).write_text(json.dumps(catalog,ensure_ascii=False,indent=2),encoding='utf8')
     print('KIT READY',len(assets),'meshes;',sum(a["triangles"] for a in catalog),'triangles')
 if __name__=='__main__':makeCatalog()

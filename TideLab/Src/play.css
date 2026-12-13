@@ -33,3 +33,36 @@ body.grow #bay{cursor:crosshair}
 @media(max-width:370px){.north .tidePair button{padding:0 6px;font-size:11px}.tidePair button svg{display:none}#classic button{min-width:40px;padding:4px 3px}.portbar button{min-width:40px}#portUndo,#portRedo{min-width:29px}}
 @media(max-height:570px){#growTools{gap:5px}#ui .tinyTip{padding:3px 11px;font-size:11px}#guide{display:none}#ui .portbar button{min-height:33px;font-size:12px}#ui .portbar{padding:4px}.east{top:48%}.mast{display:none}.north{left:var(--offset);justify-content:space-between}.north .seedBox{order:-1}.north .tidePair{margin-left:auto}}
 @media(max-height:570px) and (max-width:640px){#ui .portbar button{font-size:10px}#ui .modes button{flex-direction:row}#ui .modes svg{width:14px;height:14px}#ui .modes{gap:1px}#ui .modes button{gap:2px;min-width:24px;padding:4px 5px}#classic button svg{display:none}.east{gap:0;top:44%}.east button{min-height:26px}}
+
+#stackBar{gap:2px;background:#f9fffaf5;padding:4px;border-radius:16px}
+#stackBar button{min-height:36px;font-size:13px;padding:0 12px;border-radius:11px}
+#stackBar button.active{background:#147975}
+#stackBar #downTool.active{background:#b65c40}
+#stackBar #soundTool{padding:0 8px;min-width:34px}
+#stackBar svg{width:17px;height:17px}
+#stackBar i{margin:0 2px}
+#stackBar~.portbar{position:relative}
+body.grow #notice{bottom:calc(100% - 33px);pointer-events:none}
+#growTools{pointer-events:none}
+#growTools nav{pointer-events:auto}
+@media(max-width:1250px){body.grow .corner{display:none}}
+@media(max-width:730px){.portbar button{padding:0 8px;font-size:12px;gap:4px}}
+@media(max-width:640px){
+ #ui #stackBar button{min-width:45px;min-height:43px;font-size:11px;padding:3px 4px;gap:2px}
+ #ui #stackBar #soundTool{min-width:34px}
+ #ui .portbar button{min-width:clamp(34px,11.35vw,48px);padding:3px 3px;font-size:11px;gap:3px}
+ #ui .portbar #portUndo,#ui .portbar #portRedo{min-width:clamp(26px,8.1vw,34px)}
+ #ui .portbar i{margin:0 1px}
+ #ui .tinyTip{font-size:11.5px;max-width:96vw;text-align:center;white-space:normal}
+ body.grow #notice{bottom:calc(100% - 29px)}
+}
+@media(max-width:360px){#ui .portbar button{min-width:34px}#ui .portbar #portUndo,#ui .portbar #portRedo{min-width:27px}}
+@media(max-height:570px){
+ #ui #stackBar button{font-size:11px;padding:0 6px;min-width:0;min-height:30px;gap:2px}
+ #ui #stackBar svg{width:14px;height:14px}
+ body.grow #notice{bottom:calc(100% - 26px);padding:5px 10px}
+}
+@media(max-width:640px) and (max-height:570px){
+ #ui .portbar button{font-size:10px;gap:1px;min-width:0;padding:2px 4px}
+ #ui .portbar button svg{width:13px}
+}

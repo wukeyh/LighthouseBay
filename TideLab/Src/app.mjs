@@ -2,7 +2,7 @@ import {BayView,loadCatalog} from './view.mjs'
 import {generate,localSolve,availableLots,changeBuilding,homeLabel,list,pop,label} from './wfc.mjs'
 import {markup,ico} from './ui.mjs'
 import {builder} from './play.mjs'
-import {harbour,validate} from './harbour.mjs'
+import {world,layout,emptyLevels} from './levels.mjs'
 const $=s=>document.getElementById(s)
 const all=s=>Array.from(document.querySelectorAll(s))
 const on=(s,f)=>$(s).addEventListener('click',f)
@@ -60,7 +60,7 @@ async function run(){
    readOut()
  }
  function saveData(){
-    return {format:'LighthouseBay-1',options,edits,bay:v.moves||[],tides:v.tide.enabled,locks:[...v.locked],light:v.light,
+    return {format:'LighthouseBay-1',options,edits,bay:v.moves||[],vertical:v.vertical,tides:v.tide.enabled,locks:[...v.locked],light:v.light,
       tiles:Array.from(v.data.tiles),buildings:v.data.houses,route:v.data.path,checks:v.data.check}
  }
  function loadData(data){
@@ -76,10 +76,11 @@ async function run(){
      p=localSolve(p,act.center,act.radius,act.changes,new Set(act.locks),act.salt)
    }
    if(!data.tiles||p.tiles.length!==data.tiles.length||p.tiles.some((t,j)=>t!==data.tiles[j]))throw Error('版本不兼容，原方案保留')
-   const steps=data.bay??[];validate(harbour(p,steps))
-   const locks=new Set(data.locks||[]);play.reset();v.moves=steps;v.tide.switch(data.tides!==false)
+   const steps=data.bay??[],w=world(p,steps),levels=data.vertical??emptyLevels()
+   layout(w,levels) // Validate all lot addresses and both ends of every bridge before replacing the scene.
+   const locks=new Set(data.locks||[]);play.reset();v.moves=steps;v.vertical=levels;v.tide.switch(data.tides!==false)
    options=opt;edits=data.edits;history=[];v.locked=locks
-   buildTime=performance.now()-loadStart;v.load(p);sync();setLight(Math.trunc(numeric(data.light,0,0,2)));mode('grow');v.home();stats();tell('方案已载入，全部入口可达')
+   buildTime=performance.now()-loadStart;v.load(p,true,false,w);sync();setLight(Math.trunc(numeric(data.light,0,0,2)));mode('grow');v.home();stats();tell('方案已载入，主岛道路与栈桥已接通')
  }
  function fresh(o,reveal=true,reset=true){
     const ms=performance.now()
@@ -128,7 +129,7 @@ async function run(){
    }else{
       $('seek').max=1000;$('seek').value=Math.round(progress*1000)
       $('clock').textContent=Math.round(progress*100)+'%'
-      $('what').textContent=progress<.445?'铺设岩岸和道路':progress<.68?'建起灯塔和村屋':progress<.93?'补上花丛与树木':progress>=1?'搭建完成':p.small?'整理山坡':'渔船进港'
+      $('what').textContent=progress<.445?'铺设岩岸和道路':progress<.6?'砌起底层和灯塔':progress<.79?'逐层加盖街屋与红瓦屋顶':progress<.93?'补上花丛与树木':progress>=1?'搭建完成':p.small?'整理山坡':'渔船进港'
       $('reason').textContent='按场景部件分层展示。切换到 WFC 求解可查看真实算法顺序。'
       v.applyReveal(progress)
    }
@@ -137,7 +138,7 @@ async function run(){
  function setSpin(t){v.autoOrbit=t;active($('spin'),t)}
  function mode(name,autoplay=false){
     const prevMode=v.mode
-    if(v.motion)v.animateBuild(v.elapsed,true)
+    v.finishMotion()
     hidePanels();clearTimeout(tipTimer);$('notice').hidden=true;setPlaying(false);autoBack=false;progress=1;playSpeed=1;v.mode=name
     v.resize();document.body.className=name+(clean?' clean':'')
     for(let key of ['scene','build','solver','edit','grow'])active($(key),name===key)
@@ -191,8 +192,8 @@ async function run(){
        }
        if(!p.tiles.some((x,i)=>x!==v.data.tiles[i])){tell('当前范围没有可替换的组合');return}
        buildTime=performance.now()-start
-       play?.clearEdits();history.push(v.data);if(history.length>32)history.shift();edits.push(act)
-       v.load(p,false);v.selected=c;editorStatus();stats();tell('局部已更新，入口可达')
+       play?.clearEdits();history.push({data:v.data,vertical:v.vertical});if(history.length>32)history.shift();edits.push(act)
+       v.load(p,false,true);v.selected=c;editorStatus();stats();tell('局部已更新，入口可达')
     }catch(e){tell('与相邻模块不兼容，已保留原布局')}
  }
 
@@ -243,8 +244,8 @@ async function run(){
     try{
        const t=performance.now(),next=changeBuilding(v.data,act,v.locked)
        buildTime=performance.now()-t
-       play?.clearEdits();history.push(v.data);if(history.length>32)history.shift();edits.push(act)
-       v.load(next,false);v.selected=c.i;editorStatus();stats();tell('建筑已更新，新入口接通了主路')
+       play?.clearEdits();history.push({data:v.data,vertical:v.vertical});if(history.length>32)history.shift();edits.push(act)
+       v.load(next,false,true);v.selected=c.i;editorStatus();stats();tell('建筑已更新，新入口接通了主路')
     }catch(e){tell(e.message)}
  }
  on('pin',()=>{
@@ -254,7 +255,7 @@ async function run(){
  })
  for(const b of all('[data-paint]'))b.onclick=()=>performEdit(Number(b.dataset.paint))
  on('reroll',()=>performEdit(null))
- on('undo',()=>{if(!history.length)return;let s=v.selected;v.load(history.pop(),false);edits.pop();v.selected=s;editorStatus();stats()})
+ on('undo',()=>{if(!history.length)return;let s=v.selected,prev=history.pop();v.vertical=prev.vertical;v.load(prev.data,false);edits.pop();v.selected=s;editorStatus();stats()})
  let down=null
  $('bay').addEventListener('pointerdown',e=>{
     if(v.mode!=='edit')hidePanels()
@@ -266,6 +267,10 @@ async function run(){
     const i=v.pick(e.clientX,e.clientY);v.selected=i<0?-1:i;editorStatus();if(i< -1)tell('切换到自由搭建可改造海上街区。')
  })
  const filename=()=> 'TideLab-'+(options.small?'Hill-':'')+options.seed
+ on('skyline',()=>{
+    const url=new URL(location.href);url.search='?demo=cliffwalk'
+    window.open(url.href,'_blank','noopener')
+ })
  on('json',()=>save(JSON.stringify(saveData(),null,2),filename()+'.json','application/json'))
  on('import',()=>$('file').click())
  $('file').onchange=async e=>{
@@ -276,7 +281,7 @@ async function run(){
     }catch(ex){tell('无法读取方案。'+ex.message)}
     e.target.value=''
  }
- on('png',()=>{v.render(elapsed);$('bay').toBlob(b=>{if(b)save(b,filename()+'.png','image/png')})})
+ on('png',()=>{v.finishMotion();v.render(elapsed);$('bay').toBlob(b=>{if(b)save(b,filename()+'.png','image/png')})})
  on('glb',async()=>{
     $('glb').disabled=true
     try{save(await v.exportGLB(),filename()+'.glb','model/gltf-binary');tell('静态 GLB 已导出')}
@@ -311,14 +316,21 @@ async function run(){
     v.render(elapsed,dt);requestAnimationFrame(frame)
  }
  play=builder(v,{mode,tell,setSpin,textStats:stats,
-    track:()=>({data:v.data,edits:edits.slice(),locks:[...v.locked]}),
-    restore:s=>{edits=s.edits.slice();v.locked=new Set(s.locks);history=[];v.load(s.data,false);stats()},
-    editCore:(next,act)=>{edits.push(act);history=[];v.load(next,false);stats()}
+    track:()=>({data:v.data,vertical:v.vertical,edits:edits.slice(),locks:[...v.locked]}),
+    restore:s=>{v.vertical=s.vertical;edits=s.edits.slice();v.locked=new Set(s.locks);history=[];v.load(s.data,false);stats()},
+    editCore:(next,act)=>{edits.push(act);history=[];v.load(next,false,true);stats()}
  })
  const seed=preview.get('seed')
  if(seed&&/^\d{1,9}$/.test(seed))options.seed=Number(seed)
  if(preview.get('hill')==='1')options.small=true
- fresh(options,false);setLight(0);if(preview.get('old')==='1'){v.tide.switch(false);play.refresh()}v.render(1.65)
+ if(preview.get('demo')==='cliffwalk'){
+    loadData(__CLIFF_WALK__)
+    v.orbit(.48,.397,v.w<650?2.08:1.97,[-22.5,4.5,24.6])
+    play.select('up')
+    tell('试试点一栋街屋，向上加盖一层',2800)
+ }else{fresh(options,false);setLight(0)}
+ if(preview.get('old')==='1'){v.tide.switch(false);play.refresh()}
+ v.render(1.65)
  $('loading').hidden=true
  if(test)Object.assign(window,{bayView:v,playLab:play.debug,generate,saveData,loadData,viewMode:mode,setLight,renderStep:k=>{progress=k;setPlaying(false);updateTime();v.render(2)}})
  window.ready=true

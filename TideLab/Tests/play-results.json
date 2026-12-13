@@ -7,7 +7,7 @@
     "Main island house and sea extension use a shared undo history",
     "JSON round-trip and GLB containing original plus added buildings",
     "Original replay, solver, editing and route remain available",
-    "Four-step sample on the small starter",
+    "Sample with stepwise construction and a roof terrace on the small starter",
     "Mobile touch placement and undo at 390px"
   ],
   "errors": []

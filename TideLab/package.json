@@ -2,10 +2,11 @@
   "private": true,
   "scripts": {
     "build": "node build.mjs",
-    "test": "node Tests/verify.mjs 512 && node Tests/ports.mjs",
-    "check:ui": "node Tests/test-play.mjs",
+    "test": "node Tests/verify.mjs 512 && node Tests/ports.mjs && node Tests/levels.mjs",
+    "check:ui": "node Tests/test-play.mjs && node Tests/vertical-ui.mjs",
     "gallery": "node Tests/examples.mjs",
-    "film": "node Tests/examples.mjs --film"
+    "film": "node Tests/examples.mjs --film",
+    "film:vertical": "node Tests/vertical-film.mjs"
   },
   "dependencies": {
     "@ffmpeg-installer/ffmpeg": "1.1.0",

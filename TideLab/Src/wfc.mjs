@@ -213,7 +213,7 @@ export function planIsland(options={}){
  }
  for(let a of houses)if(a.id&&options.styles?.[a.id]){
     a.name=options.styles[a.id]
-    if(a.turn===0&&a.id===1)a.cx=a.x+.72
+    if(!small&&a.turn===0&&a.id===1)a.cx=a.x+.72
  }
  for(let c of cells){
     c.near=D.slice(0,4).map(([dx,dz])=>get(c.x+dx,c.z+dz)?.i??-1)
@@ -430,7 +430,7 @@ export function changeBuilding(scene,act,locks=new Set()){
     opt.plots=[...(opt.plots||[]),{...lot,name:act.name}]
   }else if(act.kind==='remodel'){
     const a=scene.houses[act.id]
-    if(!a||a.id<=1||!Number.isInteger(act.id))throw Error('灯塔与主要商店保留原位')
+    if(!a||!homes.includes(a.name)||!Number.isInteger(act.id))throw Error('灯塔与主要商店保留原位')
     opt.styles={...opt.styles,[act.id]:act.name}
   }else throw Error('未知建筑指令')
   const p=planIsland(opt)

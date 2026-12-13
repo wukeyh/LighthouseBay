@@ -1,11 +1,12 @@
+import {emptyLevels,layout,world} from './levels.mjs'
+import {levelAction,levelHints,levelTools,drawLevel,linkTargets,chime} from './level-ui.mjs'
 import {harbour,proposal,center,group,word,key,dirs,validate} from './harbour.mjs'
 import {availableLots,changeBuilding,localSolve,homes,LAWN,FLOWER,CYPRESS,PINE,bit} from './wfc.mjs'
 import {position,E} from './stage.mjs'
 const $=id=>document.getElementById(id)
 const use=(id,fn)=>$(id).addEventListener('click',fn)
 const toggle=(id,a)=>{$(id).classList.toggle('active',a);$(id).setAttribute('aria-pressed',String(a))}
-const hint='点海面建造，栈桥会自动接到岸边'
-const groundHint='点浅海留出扩建空间，拖动画面可旋转'
+const hint='点海面建街屋  ·  点屋顶加层  ·  点外墙换型'
 const fromAction=a=>[(a.x+(a.kind==='pier'?.5:1))*4,(a.z+(a.kind==='pier'?.5:1))*4]
 function siteCenter(b){return [(b.x+1)*4,(b.z+1)*4]}
 function actionLocation(a){return {...a,mouth:fromAction(a)}}
@@ -14,25 +15,30 @@ function plotAt(v,x,z){
 }
 export function builder(v,hooks){
  let tool='home',hover=null,points=[],cursor=null,frame=0,lastMove=0,cycle=0,timer=0,auto=false
- const back=[],ahead=[]
+ const back=[],ahead=[],sound=chime($('soundTool'))
+ let linkStart=null,lastTap=null
  const {mode,tell,track,restore,editCore,setSpin,textStats}=hooks
  const getState=()=>({core:track(),moves:v.moves||[]})
  const prev=()=>{back.push(getState());if(back.length>90)back.shift();ahead.length=0}
  const buttonState=()=>{
     $('portUndo').disabled=!back.length;$('portRedo').disabled=!ahead.length
     for(let k of Object.keys(word))toggle(k+'Tool',k===tool)
+    const stack=levelTools.includes(tool)
+    toggle('stackTool',stack);$('stackBar').hidden=!stack
+    for(const k of levelTools)toggle(k+'Tool',k===tool)
     toggle('compare',v.tide.enabled)
     $('compare').querySelector('span').textContent=v.tide.enabled?'新海水':'原海水'
     $('compare').title=v.tide.enabled?'正在使用新海水，点击查看原版':'正在使用原海水，点击查看新版'
     $('sample').querySelector('span').textContent=auto?'停止':'看示例'
     toggle('sample',auto)
-    const msg=tool==='pier'?'点水面选终点，自动铺设相连的栈桥':v.port?.steps?'继续点海面扩建，点新地块可改造':hint
-    $('tinyTip').textContent=auto?'正在连建街屋、花园、集市和栈桥':msg
+    const msg=linkStart?(linkTargets(v,linkStart).length>1?'点绿色圆标连接二楼  ·  再点起点取消':'附近没有等高的二楼  ·  再点起点取消'):levelHints[tool]||
+       (tool==='pier'?'点水面选终点，自动铺设相连的栈桥':tool==='home'?hint:'点水面扩建，点海上地块更换用途')
+    $('tinyTip').textContent=auto?'正在示范接桥、加盖和退台花园':msg
     textStats()
  }
  function recommend(){
     hover=null;cursor=null;points=[]
-    if(!v.port||v.mode!=='grow')return
+    if(!v.port||v.mode!=='grow'||levelTools.includes(tool))return
     const raw=v.data.small?[[-13,12],[14,12],[1,19],[-17,1],[19,-6],[-9,22],[9,24]]:[[-16,24],[21,22],[-31,6],[32,0],[-4,29],[-26,24],[32,19],[16,34]]
     for(let [x,z] of raw){
        if(points.length>=3)break
@@ -48,16 +54,16 @@ export function builder(v,hooks){
     if(auto){auto=false;buttonState()}
  }
  function pickTool(k){
-    tool=k;cycle=0;buttonState();recommend()
+    linkStart=null;lastTap=null;tool=k;cycle=0;buttonState();recommend()
  }
  function checkState(state){
-    const s=harbour(state.core.data,state.moves)
-    validate(s)
+    layout(world(state.core.data,state.moves),state.core.vertical)
  }
  function historyStep(from,to){
     stop()
     if(!from.length)return
-    let state=from.pop();checkState(state)
+    linkStart=null;lastTap=null
+    let state=from.at(-1);checkState(state);from.pop()
     to.push(getState())
     v.moves=state.moves;restore(state.core)
     buttonState();recommend()
@@ -65,6 +71,21 @@ export function builder(v,hooks){
  function commit(a){
     if(!a)return false
     if(a.skip){tell(a.skip,1800);if(a.boat)v.tide.ripple(a.x,a.z,.96);return false}
+    if('choose' in a){
+       linkStart=a.choose;hover=null;buttonState();return true
+    }
+    if(a.next){
+       const old=getState()
+       try{v.restack(a.next,a.id,a.op)}catch(e){tell(e.message);return false}
+       back.push(old);if(back.length>90)back.shift();ahead.length=0
+       const b=v.plan.buildings.get(a.id)
+       linkStart=null
+       if(!auto){
+          sound(a.op,b.floors)
+          tell(a.desc+(a.op==='up'&&b.floors===4?'  ·  已封顶':''),1360)
+       }
+       buttonState();recommend();return true
+    }
     if(a.core){
        try{
           const {next,action,cells}=a.core();prev();editCore(next,action)
@@ -75,7 +96,7 @@ export function builder(v,hooks){
        if(a.replace)move.replace=true
        let list=[...(v.moves||[]),move]
        try{validate(harbour(v.data,list))}catch(e){tell(e.message);return false}
-       prev();v.moves=list;v.load(v.data,false)
+       prev();v.moves=list;v.load(v.data,false,true)
        v.popBuild(list.length)
        const [x,z]=fromAction(move);v.tide.ripple(x,z,a.kind==='pier'?.87:1.29)
        if(a.path?.length>1){const b=a.path[Math.floor(a.path.length/2)];v.tide.ripple(...center(...b),.54)}
@@ -85,14 +106,27 @@ export function builder(v,hooks){
  }
  function getAction(x,y){
     const r=v.el.getBoundingClientRect(),px=x-r.left,py=y-r.top
-    if(!v.clean&&!auto)for(const a of points){
+    const hit=v.growHit(x,y)
+    const b=v.plan.buildings.get(hit?.buildingKey)
+    if(levelTools.includes(tool)){
+       if(tool==='link'&&linkStart&&!v.clean){
+          const marker=linkTargets(v,linkStart).find(t=>Math.hypot(px-t.x,py-t.y)<16)
+          if(marker)return levelAction(v,marker.b,'link',linkStart)
+       }
+       if(tool==='link'&&hit?.part==='bridge')return levelAction(v,b,'link',hit.to)
+       if(!b)return {skip:hit?.id>=0?'请点可改造的民居，主路和地标会保留原位':'请选择街屋或海上集市'}
+       return levelAction(v,b,tool,linkStart)
+    }
+    if(tool==='home'&&b&&(hit.part==='roof'||lastTap&&lastTap.id===b.id&&
+       performance.now()-lastTap.time<545&&Math.hypot(lastTap.x-x,lastTap.y-y)<10))return levelAction(v,b,'up')
+    if(!v.clean&&!auto&&!b)for(const a of points){
        const [sx,sy]=v.point(a.mouth[0],.24,a.mouth[1])
        if(Math.hypot(sx-px,sy-py)<(v.w<570?21:18))return a
     }
-    const hit=v.growHit(x,y)
     if(!hit)return null
     const {x:wx,z:wz,id}=hit
     const block=(msg)=>({...hit,skip:msg})
+    if(hit.part==='bridge')return block('选「楼层」中的连廊工具即可拆桥')
     if(hit.boat)return block('已保留渔船泊位，点旁边的海面搭建。')
     if(id!==undefined&&id<=-2&&id>-10000){
        const site=v.port.sites[-id-2]
@@ -102,7 +136,7 @@ export function builder(v,hooks){
        const c=v.data.cells[id],p=v.data,h=p.houses[c.house]
        if(!c?.ground)return null
        const pt={...hit,cell:c}
-       if(h?.id>1&&tool==='home'){
+       if(h&&homes.includes(h.name)&&tool==='home'){
           return {...pt,desc:'更换房型',core:()=>{
             const name=homes[(homes.indexOf(h.name)+1)%3]
             const action={kind:'remodel',id:h.id,name,locks:[...v.locked]}
@@ -143,14 +177,19 @@ export function builder(v,hooks){
     setSpin(false);v.home()
     auto=true;buttonState()
     const xs=v.data.small?[[-13,12,'home'],[-18,1,'garden'],[11,15,'market'],[15,23,'pier']]:[[-15,23,'home'],[-25,19,'garden'],[19,21,'market'],[26,28,'pier']]
-    let idx=0
+    let idx=0,example=null,step=0
     const tick=()=>{
        if(!auto)return
+       if(idx===1&&example&&step<3){
+          const op=['up','up','terrace'][step++],b=v.plan.buildings.get(example)
+          if(b){pickTool(op);commit(levelAction(v,b,op))}
+          timer=setTimeout(tick,815);return
+       }
        if(idx===xs.length){stop();pickTool('home');return}
        let [x,z,k]=xs[idx++]
        pickTool(k)
        const a=proposal(v.port,x,z,k)||points[0]
-       if(a){commit(a);if(idx===xs.length&&v.data.small){v.camera.zoom=.666;v.camera.updateProjectionMatrix()}}
+       if(a){commit(a);if(idx===1)example='bay:'+key(a.x,a.z);if(idx===xs.length&&v.data.small){v.camera.zoom=.666;v.camera.updateProjectionMatrix()}}
        else tell('附近的空地已经建满，试试侧面的海域。')
        timer=setTimeout(tick,1100)
     }
@@ -168,8 +207,11 @@ export function builder(v,hooks){
     const k=e.key.toLowerCase()
     if(k==='y'||k==='z'&&e.shiftKey){e.preventDefault();historyStep(ahead,back)}
     else if(k==='z'){e.preventDefault();historyStep(back,ahead)}
-    else if(k>='1'&&k<='4'){stop();pickTool(['home','garden','market','pier'][+k-1])}
+    else if(!e.ctrlKey&&!e.metaKey&&k>='5'&&k<='9'){stop();pickTool(levelTools[+k-5])}
+    else if(!e.ctrlKey&&!e.metaKey&&k>='1'&&k<='4'){stop();pickTool(['home','garden','market','pier'][+k-1])}
  })
+ use('stackTool',()=>{stop();pickTool(levelTools.includes(tool)?'home':'up')})
+ for(const k of levelTools)use(k+'Tool',()=>{stop();pickTool(k)})
  const fingers=new Set()
  let start=null
  v.el.addEventListener('pointerdown',e=>{
@@ -190,7 +232,10 @@ export function builder(v,hooks){
  })
  v.el.addEventListener('pointerup',e=>{
     fingers.delete(e.pointerId)
-    if(v.mode==='grow'&&start&&Math.hypot(start.x-e.clientX,start.y-e.clientY)<6)commit(getAction(e.clientX,e.clientY))
+    if(v.mode==='grow'&&start&&Math.hypot(start.x-e.clientX,start.y-e.clientY)<6){
+       const a=getAction(e.clientX,e.clientY),done=commit(a)
+       lastTap=a?.op==='up'&&(done||a.skip)?{id:a.b.id,time:performance.now(),x:e.clientX,y:e.clientY}:null
+    }else lastTap=null
     start=null
  })
  v.el.addEventListener('pointercancel',e=>{fingers.delete(e.pointerId);start=null})
@@ -206,7 +251,9 @@ export function builder(v,hooks){
        ctx.closePath();ctx.fillStyle=fill;ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.fill();ctx.stroke()
     }
     ctx.save();ctx.lineJoin='round';ctx.lineCap='round'
-    if(hover&&!hover.skip){
+    if(hover?.b||linkStart){
+       drawLevel(ctx,v,hover,linkStart)
+    }else if(hover&&!hover.skip){
        let a=hover,tx,ty,caption
        if(a.cell){
           for(const i of a.cellsCore||[a.cell.i]){
@@ -237,13 +284,13 @@ export function builder(v,hooks){
     }
     ctx.restore()
  }
- function reset(){stop();back.length=ahead.length=0;cycle=0;v.moves=[];clear()}
+ function reset(){stop();back.length=ahead.length=0;cycle=0;tool='home';linkStart=lastTap=null;v.moves=[];v.vertical=emptyLevels();clear()}
  function enter(name){
-    clear()
+    linkStart=lastTap=null;clear()
     if(name!=='grow')stop()
     $('growTools').hidden=name!=='grow';$('classic').hidden=name==='grow'
     if(name==='grow'){buttonState();recommend()}
  }
- return {enter,reset,refresh:buttonState,clearEdits:()=>{back.length=ahead.length=0},stop,
+ return {enter,reset,select:pickTool,refresh:buttonState,clearEdits:()=>{back.length=ahead.length=0},stop,
     debug:{points:()=>points,action:getAction,apply:commit,select:pickTool,sample,back,ahead,tool:()=>tool}}
 }

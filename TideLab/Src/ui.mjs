@@ -1,4 +1,12 @@
 export const icons={
+ layers:'<path d="m2 8 10-5 10 5-10 5ZM2 12l10 5 10-5M2 16l10 5 10-5"/>',
+ up:'<path d="m4 13 8-4 8 4-8 4ZM4 17l8 4 8-4M12 8V2m-3 3 3-3 3 3"/>',
+ down:'<path d="m4 7 8-4 8 4-8 4ZM4 11l8 4 8-4M12 16v6m-3-3 3 3 3-3"/>',
+ terrace:'<path d="M3 19h18M5 19V9h8v6h7v4M5 9l4-5 4 5m4 6v-5m0 0q-4 0-4-4 4 0 4 4 0-5 4-5 0 5-4 5Z"/>',
+ raise:'<path d="M2 20h20M4 19v-5h4v-4h4V6h8v13M6 6V2m-3 3 3-3 3 3M16 10h1m-1 4h1"/>',
+ link:'<path d="M3 19V6m18 13V6M3 12h18M3 8q9 6 18 0M6 12V9m12 3V9M3 18q9-11 18 0"/>',
+ sound:'<path d="M3 9v6h4l5 4V5L7 9Zm13-1q4 4 0 8m3-11q7 7 0 14"/>',
+ silent:'<path d="M3 9v6h4l5 4V5L7 9Zm13 0 6 6m0-6-6 6"/>',
  block:'<path d="m3 10 9-7 9 7v10H3ZM8 20v-7h5v7m3-12V4h3v6"/>',
  shop:'<path d="M4 4h16l2 7H2Zm0 7v9h16v-9m-12 0 1-7m7 7-1-7M9 20v-5h6v5"/>',
  pier:'<path d="M3 9h18M4 7h16M6 6v9m12-9v9m-16 3q2.5-3 5 0t5 0 5 0 5 0M9 3h6"/>',
@@ -39,7 +47,7 @@ export function markup(){
  '<div class="north"><div class="pair tidePair">'+btn('compare','wave','新海水','切换新旧海水')+btn('sample','play','看示例','从当前海岸开始示范连续搭建')+'</div><div class="seedBox"><label for="seed">种子</label><input aria-label="地图种子" id="seed" type="text" inputmode="numeric" maxlength="9" spellcheck="false" value="1864">'+btn('shuffle','dice','换座岛','换一个随机种子')+'</div><div class="pair">'+btn('showSettings','tune','','生成设置')+btn('showSave','export','','导出与保存')+'</div></div>'+
  '<div class="east">'+btn('light','sun','','时段 · 晴昼')+btn('spin','spin','','自动环绕')+btn('home','reset','','回到默认机位')+btn('zoomin','plus','','放大')+btn('zoomout','minus','','缩小')+'</div>'+
  '<div class="south"><div class="toast" id="notice" role="status" hidden></div><div class="reel" id="reel" hidden><div class="rCaption"><b id="what"></b><span id="clock"></span></div><div class="rControl">'+btn('play','play','','播放或暂停')+'<input id="seek" type="range" aria-label="回放进度" min="0" max="1000" value="0">'+btn('advance','next','','向前一步')+'<button id="speed" type="button">1×</button></div><small id="reason"></small></div>'+
- '<div id="growTools" hidden><div class="tinyTip" id="tinyTip" role="status"></div><nav class="modes portbar">'+btn('homeTool','block','街屋')+btn('gardenTool','tree','花园')+btn('marketTool','shop','集市')+btn('pierTool','pier','栈桥')+'<i></i>'+btn('portUndo','back','','撤销上一次搭建')+btn('portRedo','redo','','重做')+'<i></i>'+btn('leaveGrow','compass','漫游','漫游、回放和更多工具')+'</nav></div>'+
+ '<div id="growTools" hidden><div class="tinyTip" id="tinyTip" role="status"></div><nav class="modes" id="stackBar" aria-label="楼层工具" hidden>'+btn('upTool','up','加层','加盖一层 · 5')+btn('downTool','down','减层','拆除顶层 · 6')+btn('terraceTool','terrace','露台','设置或收起退台花园 · 7')+btn('raiseTool','raise','台地','抬高或放低海上地基 · 8')+btn('linkTool','link','连廊','连接两栋海上街屋的二楼 · 9')+'<i></i>'+btn('soundTool','sound','','关闭搭建音效')+'</nav><nav class="modes portbar">'+btn('homeTool','block','街屋')+btn('stackTool','layers','楼层','楼层、露台、台地和连廊')+btn('gardenTool','tree','花园')+btn('marketTool','shop','集市')+btn('pierTool','pier','栈桥')+'<i></i>'+btn('portUndo','back','','撤销上一次搭建')+btn('portRedo','redo','','重做')+'<i></i>'+btn('leaveGrow','compass','漫游','漫游、回放和更多工具')+'</nav></div>'+
  '<nav class="modes" id="classic">'+btn('grow','block','自由搭建')+btn('scene','compass','漫游')+btn('build','cube','搭建回放')+btn('solver','solver','WFC 求解')+btn('edit','edit','局部编辑')+'<i></i>'+btn('route','route','路线','高亮从码头或坡脚到灯塔的通路')+'</nav></div>'+
  '<div class="corner"><span id="basic"></span></div>'+btn('guide','help','','操作说明')+
  panel('config','生成设置',
@@ -47,9 +55,9 @@ export function markup(){
  slider('density','建筑总数',4,9,1,7)+slider('size','岛屿半径',87,110,1,100)+slider('coast','海岸起伏',30,155,5,100)+'</div>'+slider('green','植被权重',20,200,5,100)+
  '<div class="tabs lightset"><button data-light="0">晴昼</button><button data-light="1">黄昏</button><button data-light="2">夜晚</button></div><label class="check"><input type="checkbox" id="gray"> 灰盒检查</label><button class="main" id="apply">应用并重新生成</button><p class="micro">保留种子和所有参数，可复现相同布局。重新生成会清除局部编辑与海上扩建，请先保存。</p>')+
  panel('save','导出与保存',
- '<div class="actions">'+btn('png','camera','保存画面 · PNG')+btn('glb','cube','导出模型 · GLB')+btn('json','export','保存方案 · JSON')+'<button id="import">'+ico('back')+'载入方案 · JSON</button><input type="file" id="file" hidden accept=".json"></div><p class="micro">PNG 保存当前机位的纯场景。GLB 保留模型与顶点颜色，海水为静态平面。JSON 保留参数、锁定位置与编辑结果。</p>')+
+ '<div class="actions">'+btn('skyline','layers','立体街区示例 · 新窗口')+btn('png','camera','保存画面 · PNG')+btn('glb','cube','导出模型 · GLB')+btn('json','export','保存方案 · JSON')+'<button id="import">'+ico('back')+'载入方案 · JSON</button><input type="file" id="file" hidden accept=".json"></div><p class="micro">PNG 保存当前机位的纯场景。GLB 保留模型与顶点颜色，海水为静态平面。JSON 保留楼层、露台、连廊、台地及原有编辑。</p>')+
  panel('editor','局部编辑','<p class="hint" id="location">点选浅色网格，重排周围植被与地形。</p><div class="tabs paintChoices">'+['草地','花丛','伞松','柏树','礁岩'].map((s,j)=>'<button data-paint="'+(j+3)+'">'+s+'</button>').join('')+'</div><div id="lotBox"><div class="lotbar"><button id="otherLot" type="button">下一块空地</button><span id="lotCount"></span></div><div class="tabs" id="houses"><button data-home="Cottage">平房</button><button data-home="Villa">白屋</button><button data-home="Casa">阳台屋</button></div></div><div class="tabs editButtons">'+btn('pin','lock','锁定')+btn('undo','back','撤销')+'</div><button class="main" id="reroll">重算周围 3 × 3 格</button><p class="micro">选一个蓝框地块加盖房屋，或点选已有民居换造型。橙框地格在重算时保留。</p>')+
  panel('instructions','探索灯塔湾',
- '<dl><dt>自由搭建</dt><dd>点海面放入街屋、花园或集市，栈桥会连到近处的街区。点新地块可以换用途，点已有街屋可换房型。选「栈桥」向外铺路。按 Z 撤销，Y 重做。点「漫游」可查看原版回放和局部编辑。海水图标切换新旧水效。</dd><dt>旋转与缩放</dt><dd>左键拖动旋转，右键拖动平移，滚轮缩放。触屏可双指操作。</dd><dt>生成与检查</dt><dd>输入种子后按回车。蓝色网格表示候选尚未确定，黄色是本次选择，青色表示约束传播。</dd><dt>两种回放</dt><dd>搭建回放按地形、建筑、装饰依次呈现。WFC 求解按实际算法顺序重放，建筑和主路先布置。</dd><dt>快捷键</dt><dd>R 复位机位，空格暂停回放，H 隐藏或显示界面，Esc 退出面板。</dd></dl><p id="stats" class="micro"></p>')+
+ '<dl><dt>自由搭建</dt><dd>点海面放入街屋、花园或集市，栈桥会连到近处的街区。选「街屋」点红瓦屋顶加一层，点外墙换房型。选「楼层」后，点击整栋建筑即可操作。新海上地块可以换用途。选「栈桥」向外铺路。按 Z 撤销，Y 重做。点「漫游」可查看原版回放和局部编辑。海水图标切换新旧水效。</dd><dt>纵向搭建</dt><dd>街屋可建 1 至 4 层。5 加层，6 减层，7 在顶层留出露台。8 升降海上住宅或集市的台地。9 依次点两栋同排、二楼等高的海上建筑，搭建或移除连廊。降到底层或改变地基高度会拆除不再相连的廊桥。</dd><dt>旋转与缩放</dt><dd>左键拖动旋转，右键拖动平移，滚轮缩放。触屏可双指操作。</dd><dt>生成与检查</dt><dd>输入种子后按回车。蓝色网格表示候选尚未确定，黄色是本次选择，青色表示约束传播。</dd><dt>两种回放</dt><dd>搭建回放按地形、建筑、装饰依次呈现。WFC 求解按实际算法顺序重放，建筑和主路先布置。</dd><dt>快捷键</dt><dd>R 复位机位，空格暂停回放，H 隐藏或显示界面，Esc 退出面板。</dd></dl><p id="stats" class="micro"></p>')+
  '<button type="button" id="exitClean" aria-label="恢复界面" hidden>'+ico('expand')+'</button>'
 }

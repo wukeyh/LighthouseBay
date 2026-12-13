@@ -1,26 +1,27 @@
 import * as T from 'three'
 import {Tide} from './tides.mjs'
-import {harbour,appendHarbour} from './harbour.mjs'
+import {world,emptyLevels,carryLevels,assemble,HEIGHT} from './levels.mjs'
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
 import {GLTFExporter} from 'three/examples/jsm/exporters/GLTFExporter.js'
 import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js'
 import {gunzipSync} from 'three/examples/jsm/libs/fflate.module.js'
-import {stage,position,E} from './stage.mjs'
+import {position,E} from './stage.mjs'
 import {material,sea,groundField,lightCycle} from './paint.mjs'
 import {pop,one,homeLabel,label} from './wfc.mjs'
 const V=T.Vector3,TAU=2*Math.PI
 const clamp=(a,l=0,h=1)=>Math.min(h,Math.max(l,a))
 const dummy=new T.Object3D(), matrix=new T.Matrix4()
 export async function loadCatalog(){
- const src=Uint8Array.from(atob(__KIT__),c=>c.charCodeAt(0))
- const bytes=gunzipSync(src)
- let gltf=await new GLTFLoader().parseAsync(bytes.buffer,'')
  const kit=new Map()
- gltf.scene.traverse(m=>{if(m.isMesh&&m.geometry.attributes.color){
-    m.geometry.computeBoundingSphere();kit.set(m.name,m.geometry)
-    m.material.dispose()
- }})
- if(kit.size<50)throw Error('模型库读取不完整')
+ for(const data of [__KIT__,__STACK_KIT__]){
+    const bytes=gunzipSync(Uint8Array.from(atob(data),c=>c.charCodeAt(0)))
+    const gltf=await new GLTFLoader().parseAsync(bytes.buffer,'')
+    gltf.scene.traverse(m=>{if(m.isMesh&&m.geometry.attributes.color){
+       m.geometry.computeBoundingSphere();kit.set(m.name,m.geometry)
+       m.material.dispose()
+    }})
+ }
+ if(!kit.has('VillaCap')||kit.size<79)throw Error('模型库读取不完整')
  return kit
 }
 function surfaceGeometry(s){
@@ -88,7 +89,7 @@ export class BayView{
    this.water=sea(this.u);this.scene.add(this.water);this.tide=new Tide(this)
    this.ray=new T.Raycaster();this.rate=1;this.elapsed=0;this.fraction=1;this.mode='scene';this.routeOn=false
    this.locked=new Set();this.selected=-1;this.solverStep=0;this.solverFrame=null;this.autoOrbit=false
-   this.data=null;this.setLight(0);this.resize()
+   this.vertical=emptyLevels();this.data=null;this.setLight(0);this.resize()
  }
  setLight(t){
    this.light=t;this.u.sunset.value=t===1?1:0;this.u.night.value=t===2?1:0
@@ -123,40 +124,128 @@ export class BayView{
     this.camera.lookAt(center);this.camera.updateProjectionMatrix();this.controls.update()
  }
  home(){this.controls.reset();if(this.mode==='grow')this.orbit(.251,.565,this.data.small?.714:.91,this.data.small?[0,4.08,3.42]:[0,5.35,3.9]);else this.orbit();this.controls.saveState()}
- load(p,reset=true){
+ load(p,reset=true,editing=false,prepared=null){
+   const w=prepared||world(p,this.moves||[])
+   const levels=editing?carryLevels(w,this.plan.buildings,this.vertical):this.vertical
+   const plan=assemble(w,levels)
+   this.finishMotion()
    if(this.root){dispose(this.root);dispose(this.ribbon,true);this.u.occlusionMap.value.dispose()}
-   this.data=p;this.port=harbour(p,this.moves||[]);this.motion=null;this.shape=stage(p);appendHarbour(this.shape,p,this.port);this.addEffects();this.root=new T.Group();this.root.name='LighthouseBay'
+   this.data=p;this.port=w.port;this.world=w;this.vertical=levels;this.plan=plan
+   this.shape=w.shape;this.shape.items=[...w.fixed,...plan.items]
+   this.addEffects();this.root=new T.Group();this.root.name='LighthouseBay'
    this.scene.add(this.root);this.u.occlusionMap.value=groundField(this.shape)
    const s=this.shape
-   let surfaces=s.surfaces.slice().sort((a,b)=>{
-      const rank=i=>{let c=p.cells[i];if(!c)return 12-i*.0001;return (c.y*.52+Math.hypot(c.x-s.n/2,c.z-s.n/2)*.66+c.z*.12+c.x*.043)}
-      return rank(a.i)-rank(b.i)
-   })
+   const rank=i=>{let c=p.cells[i];if(!c)return 12-i*.0001;return c.y*.52+Math.hypot(c.x-s.n/2,c.z-s.n/2)*.66+c.z*.12+c.x*.043}
+   const surfaces=s.surfaces.slice().sort((a,b)=>rank(a.i)-rank(b.i))
    this.order=new Map(surfaces.map((o,i)=>[o.i,i]))
    this.surfaces=surfaces
    let {geometry,ends,ids}=surfaceGeometry(surfaces)
    this.land=new T.Mesh(geometry,this.mat);this.land.name='Terraces'
    this.land.cellLookup=ids;this.land.ends=ends;this.land.castShadow=this.land.receiveShadow=true
    this.root.add(this.land)
-   const group=new Map()
-   for(let it of s.items){
-      let key=it.name;if(!group.has(key))group.set(key,[])
-      const seq=(this.order.get(it.cell)||0)/surfaces.length
-      it.start=[.438*seq+.012,.427+seq*.237,.644+seq*.262,.893][it.category]
-      group.get(key).push(it)
-   }
    this.batches=[]
-   for(let [key,items] of group){
-     const obj=new T.InstancedMesh(this.kit.get(key),this.mat,items.length)
-     obj.name=key;obj.items=items;obj.dynamic=isDynamic(key);obj.frustumCulled=false
-     obj.castShadow=!['Daisies','Poppies','Straight','Corner','Tee','Cross','End','Square'].includes(key);obj.receiveShadow=true
-     this.root.add(obj);this.batches.push(obj)
-   }
+   this.syncBatches(w.fixed,false);this.syncBatches(plan.items,true)
    this.makeRoute()
    this.solverFrame=null;this.solverStep=0;this.fraction=1;this.selected=-1
    this.renderer.shadowMap.needsUpdate=true
    this.resize();if(reset)this.home()
    this.applyReveal(1,true);this.setGray(this.gray||false)
+ }
+ syncBatches(items,architecture){
+    const group=new Map(),old=new Map()
+    for(const b of this.batches)if(b.architecture===architecture)old.set(b.name,b)
+    for(const it of items){
+       if(!group.has(it.name))group.set(it.name,[])
+       const seq=(this.order.get(it.cell)||0)/this.surfaces.length
+       it.start=architecture?.427+seq*.103+.049*Math.max(0,it.floor-1)+(it.part==='roof'?.05:0):
+           [.438*seq+.012,.427+seq*.237,.644+seq*.262,.893][it.category]
+       group.get(it.name).push(it)
+    }
+    for(const [name,list] of group){
+       let obj=old.get(name)
+       if(obj&&obj.instanceMatrix.count>=list.length){
+          old.delete(name)
+          if(obj.count===list.length&&obj.items.every((v,i)=>v===list[i]))continue
+       }else{
+          const geometry=this.kit.get(name)
+          if(!geometry)throw Error('模型库缺少 '+name)
+          obj=new T.InstancedMesh(geometry,this.gray?this.flat:this.mat,architecture?list.length+8:list.length)
+          obj.name=name;obj.dynamic=isDynamic(name);obj.frustumCulled=false;obj.architecture=architecture
+          obj.castShadow=!['Daisies','Poppies','Straight','Corner','Tee','Cross','End','Square'].includes(name);obj.receiveShadow=true
+          this.root.add(obj);this.batches.push(obj)
+       }
+       obj.items=list;obj.count=list.length
+       for(let i=0;i<list.length;i++)obj.setMatrixAt(i,pose(list[i],1,this.elapsed))
+       obj.instanceMatrix.needsUpdate=true;obj.boundingSphere=null
+    }
+    for(const b of old.values()){b.removeFromParent();b.dispose();this.batches.splice(this.batches.indexOf(b),1)}
+ }
+ finishMotion(){
+    if(this.motion)this.animateBuild(this.elapsed,true)
+    if(this.lift)this.animateLift(this.elapsed,true)
+ }
+ // A vertical edit reuses the land, sea atlas, paths, props and mesh buffers.
+ // In-flight roof height is carried forward when taps arrive in quick succession.
+ restack(levels,id,op){
+    const prev=this.plan,plan=assemble(this.world,levels,prev)
+    const before=prev.buildings.get(id),after=plan.buildings.get(id)
+    const startY=this.lift?.id===id?this.lift.current:before.eave
+    this.finishMotion()
+    this.vertical=levels;this.plan=plan
+    this.shape.items=[...this.world.fixed,...plan.items]
+    this.syncBatches(plan.items,true)
+    this.refreshWindows(plan.changed)
+    this.renderer.shadowMap.needsUpdate=true;this.tide.changed=true
+    if(!['up','down','raise'].includes(op)||matchMedia('(prefers-reduced-motion: reduce)').matches)return
+    const disappearing=[]
+    if(op==='down'||op==='raise'&&!after.raised){
+       for(const a of before.parts)if(op==='raise'?a.floor===0:a.floor===before.floors&&a.part!=='roof'){
+          const obj=new T.Mesh(this.kit.get(a.name),this.gray?this.flat:this.mat)
+          obj.castShadow=obj.receiveShadow=true;obj.matrixAutoUpdate=false
+          this.scene.add(obj);disappearing.push({a,obj})
+       }
+    }
+    const moving=[]
+    for(const batch of this.batches)if(batch.architecture)batch.items.forEach((a,index)=>{
+       if(a.buildingKey===id&&a.part!=='bridge')moving.push({a,batch,index})
+    })
+    this.lift={id,start:this.elapsed,op,startY,current:startY,before,after,disappearing,moving}
+    this.animateLift(this.elapsed)
+ }
+ animateLift(t,finish=false){
+    const m=this.lift
+    if(!m)return
+    const {after,op,startY}=m,f=finish?1:clamp((t-m.start)/.36)
+    const smooth=f*f*(3-2*f)
+    const rise=op==='up'?1-(1-f)**3+1.45*f*(1-f)**2:smooth
+    const y=m.current=startY+(after.eave-startY)*rise
+    const scaleFloor=(a,base,ratio)=>{
+       const k=clamp(ratio,.0001,1),v=a.stretch||[1,1,1]
+       return pose({...a,y:base+(a.y-base)*k,stretch:[v[0],v[1]*k,v[2]]})
+    }
+    for(const {a,batch,index} of m.moving){
+       let mat
+       if(f>=1)mat=pose(a)
+       else if(op==='raise'){
+          if(a.part==='foundation')mat=scaleFloor(a,after.y-2,(y-startY)/2)
+          else mat=pose({...a,y:a.y+y-after.eave})
+       }else if(a.part==='roof')mat=pose({...a,y})
+       else if(op==='up'&&a.floor>=2){
+          const h=HEIGHT*after.scale,base=after.y+.30*after.scale+(a.floor-1)*h
+          const k=(y-base)/h
+          mat=scaleFloor(a,base,a.part==='storey'?k:(k-.12)/.88)
+       }else continue
+       batch.setMatrixAt(index,mat);batch.instanceMatrix.needsUpdate=true;batch.boundingSphere=null
+    }
+    for(const {a,obj} of m.disappearing){
+       if(f>=1)obj.removeFromParent()
+       else{
+          obj.matrix.copy(op==='raise'?scaleFloor(a,after.y,(y-after.eave)/2):scaleFloor(a,after.eave,(y-after.eave)/(HEIGHT*after.scale)))
+          obj.matrixWorldNeedsUpdate=true
+       }
+    }
+    this.renderer.shadowMap.needsUpdate=true
+    if(f>=1)this.lift=null
  }
  setGray(v){
     this.gray=v;this.root.traverse(o=>{if(o.isMesh)o.material=v?this.flat:this.mat})
@@ -221,6 +310,7 @@ export class BayView{
     if(hit){
        const item=hit.object.isInstancedMesh?hit.object.items[hit.instanceId]:null
        const k=item?(item.port??item.cell):this.land.cellLookup[hit.faceIndex]
+       if(item?.buildingKey)return {id:k,x:hit.point.x,z:hit.point.z,buildingKey:item.buildingKey,part:item.part,floor:item.floor,to:item.to}
        if(k<0)return {id:k,x:hit.point.x,z:hit.point.z}
        if(!(item?.name.startsWith('Rock')&&item.y<0)&&!['Pier','PierCap','Boat'].includes(item?.name))return {id:k,x:hit.point.x,z:hit.point.z}
        if(item?.name==='Boat')return {boat:true,x:item.x,z:item.z}
@@ -329,6 +419,7 @@ export class BayView{
        }
     }
     if(this.motion)this.animateBuild(t)
+    if(this.lift)this.animateLift(t)
     if(this.routeOn)for(let i=0;i<9;i++){
        let a=this.curve.getPointAt((t*.092+i/9)%1)
        this.beads.setMatrixAt(i,matrix.makeTranslation(a.x,a.y,a.z));this.beads.instanceMatrix.needsUpdate=true
@@ -354,11 +445,12 @@ export class BayView{
       })
       const o=new T.Mesh(new T.PlaneGeometry(s,s),shader)
       o.position.set(x,y,z);o.isBeacon=isBeacon;o.userData.radius=s
-      this.fx.add(o);this.flares.push(o)
+      this.fx.add(o);this.flares.push(o);return o
     }
+    this.glow=glow;this.refreshWindows()
     for(let a of this.shape.items){
       if(a.name==='Lantern')glow(a.x,a.y+2.55*a.scale,a.z,4.58)
-      if(['Cottage','Villa','Casa','Market'].includes(a.name)){
+      if(a.name==='Market'){
          const wy=a.name==='Cottage'?1.45:4.289
          for(let sign of [-1,1]){
            let pt=new V(1.441*sign,wy,2.61).applyAxisAngle(new V(0,1,0),a.yaw)
@@ -397,6 +489,24 @@ export class BayView{
        bird.add(body);this.flock.push({bird,wings});this.fx.add(bird)
     }
  }
+ refreshWindows(changed){
+    this.flares=this.flares.filter(o=>{
+       if(!o.windowKey||changed&&!changed.has(o.windowKey))return true
+       dispose(o,true);return false
+    })
+    for(const b of this.plan.buildings.values()){
+       if(changed&&!changed.has(b.id))continue
+       const lights=[...b.parts.filter(a=>a.part==='window'&&a.yaw===b.yaw)]
+       if(b.name!=='Market')for(const sign of [-1,1]){
+          const p=new V(b.w*.332*sign,1.55,b.d/2).multiplyScalar(b.scale).applyAxisAngle(new V(0,1,0),b.yaw)
+          lights.push({x:b.x+p.x,y:b.y+p.y,z:b.z+p.z,floor:1})
+       }
+       for(const a of lights){
+          const o=this.glow(a.x+.22*Math.sin(b.yaw),a.y,a.z+.22*Math.cos(b.yaw),2.75*b.scale)
+          o.windowKey=b.id;o.floor=a.floor
+       }
+    }
+ }
  effectsFrame(t){
    this.fx.visible=this.fraction>=.96&&!this.gray&&this.mode!=='solver'
    if(!this.fx.visible)return
@@ -406,6 +516,7 @@ export class BayView{
    for(let shaft of this.beams)shaft.material.uniforms.alphaV.value=.19*n+.044*d
    for(let g of this.flares){
       g.visible=!!(n||d||g.isBeacon)
+      if(g.windowKey&&g.windowKey===this.lift?.id&&(this.lift.op==='raise'||g.position.y>this.lift.current))g.visible=false
       if(!g.visible)continue
       g.quaternion.copy(this.camera.quaternion)
       g.material.uniforms.alphaV.value=g.isBeacon?.22+.62*n+.19*d:.34*n+.119*d
@@ -427,7 +538,8 @@ export class BayView{
     const land=new T.Mesh(this.land.geometry.clone(),mat)
     land.geometry.setDrawRange(0,Infinity);land.name='Coast';g.add(land)
     for(let b of this.batches)for(let item of b.items){
-       const o=new T.Mesh(b.geometry,mat);o.name=item.name+'_'+item.cell
+       const o=new T.Mesh(b.geometry,mat);o.name=item.name+'_'+(item.buildingKey?item.buildingKey.replace(/[:,]/g,'_')+'_F'+item.floor:item.cell)
+       if(item.buildingKey)o.userData={building:item.buildingKey,floor:item.floor,part:item.part}
        o.applyMatrix4(pose(item,1,0));g.add(o)
     }
     let ocean=new T.Mesh(new T.PlaneGeometry(180,180),new T.MeshStandardMaterial({color:0x32a4c1,roughness:.31}))

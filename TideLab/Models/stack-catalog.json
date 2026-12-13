@@ -1,0 +1,422 @@
+[
+  {
+    "name": "VillaFoot",
+    "group": "Ground floor",
+    "footprint": "2x2",
+    "connections": "0 to 3.01 m",
+    "triangles": 7760,
+    "bounds": [
+      [
+        -3.12,
+        3.16
+      ],
+      [
+        0.0,
+        3.354
+      ],
+      [
+        -2.56,
+        3.278
+      ]
+    ]
+  },
+  {
+    "name": "VillaStorey",
+    "group": "Upper floor",
+    "footprint": "2x2",
+    "connections": "0 to 2.71 m",
+    "triangles": 152,
+    "bounds": [
+      [
+        -2.893,
+        2.893
+      ],
+      [
+        0.0,
+        2.71
+      ],
+      [
+        -2.513,
+        2.513
+      ]
+    ]
+  },
+  {
+    "name": "VillaCap",
+    "group": "Roof",
+    "footprint": "2x2",
+    "connections": "eave origin, including gables",
+    "triangles": 1768,
+    "bounds": [
+      [
+        -3.217,
+        3.217
+      ],
+      [
+        -0.11,
+        2.722
+      ],
+      [
+        -2.97,
+        2.97
+      ]
+    ]
+  },
+  {
+    "name": "CasaFoot",
+    "group": "Ground floor",
+    "footprint": "2x2",
+    "connections": "0 to 3.01 m",
+    "triangles": 6272,
+    "bounds": [
+      [
+        -3.158,
+        3.33
+      ],
+      [
+        0.0,
+        3.36
+      ],
+      [
+        -2.525,
+        3.243
+      ]
+    ]
+  },
+  {
+    "name": "CasaStorey",
+    "group": "Upper floor",
+    "footprint": "2x2",
+    "connections": "0 to 2.71 m",
+    "triangles": 152,
+    "bounds": [
+      [
+        -3.083,
+        3.083
+      ],
+      [
+        0.0,
+        2.71
+      ],
+      [
+        -2.478,
+        2.478
+      ]
+    ]
+  },
+  {
+    "name": "CasaCap",
+    "group": "Roof",
+    "footprint": "2x2",
+    "connections": "eave origin, including gables",
+    "triangles": 1888,
+    "bounds": [
+      [
+        -3.54,
+        3.54
+      ],
+      [
+        -0.104,
+        2.96
+      ],
+      [
+        -2.802,
+        2.802
+      ]
+    ]
+  },
+  {
+    "name": "CottageFoot",
+    "group": "Ground floor",
+    "footprint": "2x2",
+    "connections": "0 to 3.01 m",
+    "triangles": 7760,
+    "bounds": [
+      [
+        -3.13,
+        3.135
+      ],
+      [
+        0.0,
+        3.368
+      ],
+      [
+        -2.36,
+        3.078
+      ]
+    ]
+  },
+  {
+    "name": "CottageStorey",
+    "group": "Upper floor",
+    "footprint": "2x2",
+    "connections": "0 to 2.71 m",
+    "triangles": 152,
+    "bounds": [
+      [
+        -2.868,
+        2.868
+      ],
+      [
+        0.0,
+        2.71
+      ],
+      [
+        -2.313,
+        2.313
+      ]
+    ]
+  },
+  {
+    "name": "CottageCap",
+    "group": "Roof",
+    "footprint": "2x2",
+    "connections": "eave origin, including gables",
+    "triangles": 1848,
+    "bounds": [
+      [
+        -3.325,
+        3.325
+      ],
+      [
+        -0.105,
+        2.834
+      ],
+      [
+        -2.637,
+        2.637
+      ]
+    ]
+  },
+  {
+    "name": "MarketFoot",
+    "group": "Ground floor",
+    "footprint": "2x2",
+    "connections": "0 to 3.01 m",
+    "triangles": 8628,
+    "bounds": [
+      [
+        -3.466,
+        3.322
+      ],
+      [
+        0.0,
+        3.333
+      ],
+      [
+        -2.44,
+        3.861
+      ]
+    ]
+  },
+  {
+    "name": "MarketStorey",
+    "group": "Upper floor",
+    "footprint": "2x2",
+    "connections": "0 to 2.71 m",
+    "triangles": 152,
+    "bounds": [
+      [
+        -3.248,
+        3.248
+      ],
+      [
+        0.0,
+        2.71
+      ],
+      [
+        -2.393,
+        2.393
+      ]
+    ]
+  },
+  {
+    "name": "MarketCap",
+    "group": "Roof",
+    "footprint": "2x2",
+    "connections": "eave origin, including gables",
+    "triangles": 1728,
+    "bounds": [
+      [
+        -3.572,
+        3.572
+      ],
+      [
+        -0.11,
+        2.923
+      ],
+      [
+        -2.85,
+        2.85
+      ]
+    ]
+  },
+  {
+    "name": "SillFlowers",
+    "group": "Details",
+    "footprint": "window",
+    "connections": "window centre",
+    "triangles": 836,
+    "bounds": [
+      [
+        -0.655,
+        0.655
+      ],
+      [
+        -0.787,
+        -0.227
+      ],
+      [
+        0.164,
+        0.672
+      ]
+    ]
+  },
+  {
+    "name": "SeaBalcony",
+    "group": "Details",
+    "footprint": "window",
+    "connections": "wall, floor level",
+    "triangles": 1196,
+    "bounds": [
+      [
+        -1.145,
+        1.145
+      ],
+      [
+        -0.45,
+        1.086
+      ],
+      [
+        -0.08,
+        1.274
+      ]
+    ]
+  },
+  {
+    "name": "UpperDoor",
+    "group": "Details",
+    "footprint": "landing",
+    "connections": "bridge and terrace entrance",
+    "triangles": 364,
+    "bounds": [
+      [
+        -0.73,
+        0.73
+      ],
+      [
+        0.0,
+        2.338
+      ],
+      [
+        -0.039,
+        0.313
+      ]
+    ]
+  },
+  {
+    "name": "SkyGarden",
+    "group": "Terrace",
+    "footprint": "5.80 x 1.78 m",
+    "connections": "front edge, deck level",
+    "triangles": 3808,
+    "bounds": [
+      [
+        -2.997,
+        3.031
+      ],
+      [
+        -0.059,
+        2.248
+      ],
+      [
+        -1.83,
+        0.366
+      ]
+    ]
+  },
+  {
+    "name": "SkyWalk",
+    "group": "Passage",
+    "footprint": "1.44 x 4 m",
+    "connections": "scale local Z to wall distance / 4",
+    "triangles": 4068,
+    "bounds": [
+      [
+        -0.997,
+        0.995
+      ],
+      [
+        -0.322,
+        1.034
+      ],
+      [
+        -2.012,
+        2.012
+      ]
+    ]
+  },
+  {
+    "name": "StallDeck",
+    "group": "Terrace",
+    "footprint": "3 x .81 m",
+    "connections": "extension for raised market",
+    "triangles": 100,
+    "bounds": [
+      [
+        -1.52,
+        1.52
+      ],
+      [
+        -0.973,
+        -0.001
+      ],
+      [
+        -0.565,
+        0.447
+      ]
+    ]
+  },
+  {
+    "name": "StonePlinth",
+    "group": "Terrace",
+    "footprint": "5.85 x 4.78 m",
+    "connections": "2 m rise",
+    "triangles": 2968,
+    "bounds": [
+      [
+        -2.997,
+        2.997
+      ],
+      [
+        -0.026,
+        2.007
+      ],
+      [
+        -2.47,
+        2.47
+      ]
+    ]
+  },
+  {
+    "name": "QuayStair",
+    "group": "Passage",
+    "footprint": "1.7 x 1.9 m",
+    "connections": "low at +Z, 2 m rise",
+    "triangles": 944,
+    "bounds": [
+      [
+        -0.945,
+        0.945
+      ],
+      [
+        -0.002,
+        2.899
+      ],
+      [
+        -0.961,
+        0.988
+      ]
+    ]
+  }
+]

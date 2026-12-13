@@ -1,14 +1,14 @@
 # 灯塔湾 · Lighthouse Bay
 
-**新版试玩**　[自由搭建与动态海水](./TideLab/TideLab.html)　·　[水面与搭建实机对照](./TideLab/Examples.html)　·　[操作说明](./TideLab/README.md)　·　[四款游戏实机参考](./References.html)
+**新版试玩**　[立体街区近景](./TideLab/Examples/CliffWalk.html)　·　[12 秒加盖实录](./TideLab/Gallery/Vertical.mp4)　·　[自由搭建与动态海水](./TideLab/TideLab.html)　·　[水面与搭建实机对照](./TideLab/Examples.html)　·　[操作说明](./TideLab/README.md)　·　[四款游戏实机参考](./References.html)
 
 用 Blender 部件与 Three.js 搭建一座可自由扩建的海岛。主岛通过三维波函数坍缩（WFC）生成局部地形和街巷，点击海面可以添加街屋、花园或集市，栈桥自动连回海岸。
 
-![扩建后的灯塔湾](./TideLab/Gallery/08-Evening.png)
+![灯塔湾的退台花园、二楼连廊和临海石阶](./TideLab/Gallery/Vertical.png)
 
 ## 快速试玩
 
-下载或克隆仓库后，在支持 WebGL 2 的浏览器中打开 TideLab/TideLab.html。点「看示例」观察四次连续搭建，也能直接点击海面。两个版本都能离线运行，打开试玩无需安装依赖。
+下载或克隆仓库后，在支持 WebGL 2 的浏览器中打开 TideLab/TideLab.html。点「看示例」观察从海面扩建到逐层加盖。选「街屋」后点击红瓦屋顶可以加盖，点外墙可以换造型。「楼层」提供加层、减层、露台、台地和连廊工具。两个版本都能离线运行，打开试玩无需安装依赖。
 
 根目录保存原版工程。新版代码、实录和样例集中在 TideLab 子目录。早期概念与方案在 Preproduction 中。第三方游戏参考页需要联网，游戏截图由各自的 Steam 商店页面提供。
 

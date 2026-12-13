@@ -1,0 +1,12 @@
+{
+  "tests": [
+    "Three rapid roof taps stop at four floors, reuse terrain and leave other houses intact",
+    "Remodel preserves height, terrace is removed with its floor, minimum floor and history work",
+    "Legacy bay height, a fresh one-floor house, explicit tools and raised stairs",
+    "Link and unlink real second floors, restore connections on undo",
+    "Invalid saves leave the scene intact, replay and JSON/GLB retain all stacked parts",
+    "The offline example opens in playable mode and a click changes the exported plan",
+    "Touchscreen add/remove and visible controls in six portrait and landscape sizes"
+  ],
+  "errors": []
+}

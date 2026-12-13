@@ -79,7 +79,7 @@ try{
    fs.writeFileSync('Examples/Seafront.json',JSON.stringify(await page.evaluate(()=>saveData()),null,2))
    await capture('08-Evening',[-.3,.46,1.105,[0,4.83,7.5]],1,14.26)
    await capture('09-Night',[.265,.497,1.03,[0,5.53,4.26]],2,15.63)
-   await page.evaluate(()=>{loadData({...saveData(),bay:[],options:{...saveData().options,small:true,seed:1865},tiles:Array.from(generate({small:true,seed:1865}).tiles)});const v=bayView;v.clean=true;document.getElementById('ui').hidden=true;v.elapsed=12})
+   await page.evaluate(()=>{loadData({...saveData(),bay:[],vertical:{lots:{},links:[]},options:{...saveData().options,small:true,seed:1865},tiles:Array.from(generate({small:true,seed:1865}).tiles)});const v=bayView;v.clean=true;document.getElementById('ui').hidden=true;v.elapsed=12})
    for(let a of [{kind:'home',x:-4,z:2},{kind:'garden',x:-6,z:-1},{kind:'market',x:2,z:3},{kind:'pier',x:3,z:5}])await page.evaluate(a=>{playLab.apply(a);bayView.render(bayView.elapsed+1.4)},a)
    await capture('10-Cove',[-.349,.55,.726,[-.1,4.7,5.73]],0,22.7)
    fs.writeFileSync('Examples/LittlePort.json',JSON.stringify(await page.evaluate(()=>saveData()),null,2))
